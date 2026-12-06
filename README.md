@@ -46,51 +46,29 @@ Set in `.env` (Bun loads it automatically) or the container environment. See `.e
 ### Docker
 
 ```bash
-cp .env.example .env   # set ADMIN_API_KEY
-docker compose up -d --build
+cp compose.example.yml compose.yml
+cp .env.example .env
+mkdir -p waktusolat-data/storage waktusolat-data/times && sudo chown -R 1000:1000 waktusolat-data
+docker compose up -d
 ```
 
-Then open http://localhost:5000. The compose file publishes the port on `127.0.0.1` only and persists two directories:
+Set `ADMIN_API_KEY` in `.env` first. Then open http://localhost:5000. The example runs the published image and persists two folders:
 
 | Host | Container | Contents |
 | --- | --- | --- |
-| `./storage` | `/app/storage` | sqlite visitor DB (`DB_PATH=/app/storage/visitors.sqlite`) |
-| `./data/times` | `/app/data/times` | prayer times fetched from JAKIM |
+| `./waktusolat-data/storage` | `/app/storage` | sqlite visitor DB (`DB_PATH=/app/storage/visitors.sqlite`) |
+| `./waktusolat-data/times` | `/app/data/times` | prayer times fetched from JAKIM |
 
-Do **not** bind-mount `./db` or `./data` as a whole: they contain code (`db/db.js`, `data/getter.js`) and tracked Quran/hadith JSON.
+Do **not** bind-mount `/app/db` or `/app/data` as a whole: they contain code (`db/db.js`, `data/getter.js`) and tracked Quran/hadith JSON.
 
-The container runs as **`bun` (uid 1000)**, not root. Host directories it writes to must be owned by 1000:1000, or the app starts but cannot open the visitor DB:
+The container runs as **`bun` (uid 1000)**, not root, so the folders must be owned by 1000:1000, or the app starts but cannot open the visitor DB.
 
-```bash
-mkdir -p storage data/times && sudo chown -R 1000:1000 storage data/times
-```
+### Run behind a reverse proxy
 
-> **Upgrading from ≤ 2.1.0 compose:** the visitor DB moved from `./db/visitors.sqlite` to `./storage/visitors.sqlite`. Move it before starting the new container: `mkdir -p storage && mv db/visitors.sqlite storage/`.
+waktusolat.me works behind any reverse proxy (Traefik, Caddy, nginx, a cloud load balancer) or none. Point the proxy at port 5000 of the container.
 
-### Production behind Traefik
-
-Production runs the published image (`calypso666/waktusolat.me`) behind Traefik, from a compose file on the server. That service needs the same environment and volumes as `docker-compose.yml`. The router and network labels below are placeholders — keep your existing ones:
-
-```yaml
-  waktusolat.me:
-    image: calypso666/waktusolat.me:latest
-    restart: unless-stopped
-    environment:
-      - TZ=Asia/Kuala_Lumpur
-      - DB_PATH=/app/storage/visitors.sqlite
-      - ADMIN_API_KEY=${WAKTUSOLAT_ADMIN_API_KEY}   # from the server's .env
-    volumes:
-      - ./waktusolat/storage:/app/storage
-      - ./waktusolat/data/times:/app/data/times
-    # No `ports:` — Traefik reaches the container over the docker network.
-    labels:
-      - traefik.enable=true
-      - traefik.http.routers.waktusolat.rule=Host(`waktusolat.me`)
-      - traefik.http.services.waktusolat.loadbalancer.server.port=5000
-```
-
-Notes:
-- **Client IPs.** The app takes the client IP from the **last** `X-Forwarded-For` hop (the one Traefik appends), and only when the connection comes from a private/loopback address (Traefik on the docker network). A connection from a public address uses its own socket address and can't spoof the header. So don't publish the container port to the internet.
+- **HTTPS**: serve it over HTTPS. Nothing in the app needs a setting for it.
+- **Client IP**: nothing to set. The app takes the client IP from the **last** `X-Forwarded-For` hop, the one your proxy appends, and only when the connection comes from a private or loopback address. A connection from a public address uses its own socket address and can't spoof the header. Don't publish the container port to the internet directly.
 - **Secrets.** Keep `ADMIN_API_KEY` in the server's environment, not in the image. `.env` is in `.dockerignore`, so nothing in it can be baked into a published image; the staging build gets what it needs as a build argument, not as a file.
 - **Prayer data.** Zone files are fetched from JAKIM at runtime, never at build time. The server checks every 6 hours and refetches any zone whose data no longer covers today. JAKIM publishes one year at a time, so for a day or two around 1 January the last known day is served until the new year is published.
 

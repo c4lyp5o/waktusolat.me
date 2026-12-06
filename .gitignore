@@ -20,3 +20,7 @@ storage/
 
 # design draft screenshots (36MB of PNGs, regenerate from the drafts)
 lab/shots/
+
+# local Docker Compose deployment (from compose.example.yml)
+compose.yml
+waktusolat-data/

@@ -2,10 +2,10 @@
 // (server.js), and hand it to Elysia as CLIENT_IP_HEADER. The bridge always
 // overwrites that header, so downstream code can trust it.
 //
-// Production runs behind Traefik, which appends the address of whoever
+// Production runs behind a reverse proxy, which appends the address of whoever
 // connected to it as the LAST X-Forwarded-For entry; earlier entries are
 // client-supplied and never trusted. XFF is only honoured when the TCP peer
-// is itself private/loopback (Traefik on the docker network) — a direct
+// is itself private/loopback (a proxy on the docker network) — a direct
 // public hit on the container port falls back to the socket address.
 
 export const CLIENT_IP_HEADER = "x-client-ip";

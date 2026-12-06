@@ -1,0 +1,26 @@
+# waktusolat.me with Docker Compose. Copy this file, fill in .env, then start it:
+#
+#   cp compose.example.yml compose.yml
+#   cp .env.example .env    (then fill it in)
+#   docker compose up -d
+#
+# It works behind any reverse proxy (Traefik, Caddy, nginx, a cloud load
+# balancer) or none: point the proxy at port 5000. README, "Run behind a
+# reverse proxy", covers HTTPS and client IPs.
+services:
+  waktusolat.me:
+    image: calypso666/waktusolat.me:latest
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      DB_PATH: /app/storage/visitors.sqlite
+    volumes:
+      # The visitor database and the prayer times fetched from JAKIM. Do not
+      # mount over /app/db or /app/data: they hold code and tracked data.
+      - ./waktusolat-data/storage:/app/storage
+      - ./waktusolat-data/times:/app/data/times
