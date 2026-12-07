@@ -82,7 +82,8 @@ Production runs the published image (`calypso666/waktusolat.me`) behind Traefik,
 ```
 
 Notes:
-- **Client IPs.** The app takes the client IP from the **last** `X-Forwarded-For` hop (the one Traefik appends), and only when the connection comes from a private/loopback address (Traefik on the docker network). A connection from a public address uses its own socket address and can't spoof the header. So don't publish the container port to the internet.
+- **Client IP.** Nothing to set for a proxy on the same Docker network or LAN: the app reads `X-Forwarded-For` from private and loopback peers (`TRUSTED_PROXIES=private`, the default) and takes the rightmost hop that is not a trusted proxy. For a proxy elsewhere, set `TRUSTED_PROXIES` to its address or subnet; `none` turns forwarding headers off. A malformed value stops the start, and the effective value is logged at startup.
+- **Close the port.** With a proxy in front, don't publish port 5000 to the network, or someone can reach the app around the proxy and choose their own IP.
 - **Secrets.** Keep `ADMIN_API_KEY` in the server's environment, not in the image. CI writes `.env` into the build context (staging workflow), and anything in that file ends up in the published image.
 - **Prayer data.** Zone files are fetched from JAKIM at runtime, never at build time. The server checks every 6 hours and refetches any zone whose data no longer covers today. JAKIM publishes one year at a time, so for a day or two around 1 January the last known day is served until the new year is published.
 
