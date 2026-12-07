@@ -5,7 +5,7 @@
 // "After a prayer" stays a prayer name here: the TV holds the zone's prayer
 // times and resolves it itself. All dates are Malaysia calendar dates.
 import initializeDatabase from "../db/db.js";
-import { CLIENT_IP_HEADER } from "../utils/clientIp.js";
+import { CLIENT_IP_HEADER } from "../utils/clientIpHeader.js";
 import { RateLimiter } from "../utils/rateLimit.js";
 import { authorised, fail, newId, nextVersion, readJson, touch } from "./mosques.js";
 
