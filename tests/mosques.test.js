@@ -4,7 +4,7 @@
 import { Database } from "bun:sqlite";
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { TEMA_IDS } from "../shared/temas.js";
-import { CLIENT_IP_HEADER } from "../utils/clientIp.js";
+import { CLIENT_IP_HEADER } from "../utils/clientIpHeader.js";
 import { RateLimiter } from "../utils/rateLimit.js";
 import { call, dbPath } from "./app.js";
 

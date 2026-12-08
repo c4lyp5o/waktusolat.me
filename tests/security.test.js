@@ -1,13 +1,14 @@
 // Client-IP resolution, rate limiting, admin auth and random-route caching.
 import { afterEach, describe, expect, setSystemTime, test } from "bun:test";
-import { isPrivateIp, resolveClientIp } from "../utils/clientIp.js";
+import { resolveClientIp } from "../utils/clientIp.js";
 import { isRateLimited, RateLimiter } from "../utils/rateLimit.js";
 import { apiRoutes } from "./app.js";
 
-describe("resolveClientIp", () => {
-	test("behind Traefik (private peer) uses the LAST X-Forwarded-For hop", () => {
+describe("resolveClientIp in the node:http bridge", () => {
+	// The rule itself is covered in clientIp.test.js; these pin the bridge's inputs.
+	test("behind a private proxy uses the hop it appended", () => {
 		expect(resolveClientIp("172.18.0.5", "1.2.3.4")).toBe("1.2.3.4");
-		// A client-forged first entry is ignored; Traefik's appended hop wins.
+		// A client-forged first entry is ignored; the proxy's appended hop wins.
 		expect(resolveClientIp("172.18.0.5", "127.0.0.1, 203.0.113.9")).toBe("203.0.113.9");
 		expect(resolveClientIp("::ffff:10.0.0.2", "198.51.100.7 ")).toBe("198.51.100.7");
 	});
@@ -16,29 +17,10 @@ describe("resolveClientIp", () => {
 		expect(resolveClientIp("203.0.113.9", "127.0.0.1")).toBe("203.0.113.9");
 	});
 
-	test("falls back to the socket address, then 'unknown'", () => {
+	test("falls back to the socket address, then nothing", () => {
 		expect(resolveClientIp("::ffff:127.0.0.1", undefined)).toBe("127.0.0.1");
 		expect(resolveClientIp("172.18.0.5", " , ")).toBe("172.18.0.5");
-		expect(resolveClientIp(undefined, undefined)).toBe("unknown");
-	});
-
-	test("isPrivateIp covers RFC1918, loopback and IPv6 local ranges only", () => {
-		for (const ip of [
-			"10.1.2.3",
-			"172.16.0.1",
-			"172.31.255.1",
-			"192.168.1.1",
-			"127.0.0.1",
-			"::1",
-		]) {
-			expect(isPrivateIp(ip)).toBe(true);
-		}
-		for (const ip of ["fd12:3456::1", "fe80::1", "::ffff:192.168.0.1"]) {
-			expect(isPrivateIp(ip)).toBe(true);
-		}
-		for (const ip of ["172.15.0.1", "172.32.0.1", "8.8.8.8", "2001:db8::1", ""]) {
-			expect(isPrivateIp(ip)).toBe(false);
-		}
+		expect(resolveClientIp(undefined, undefined)).toBeUndefined();
 	});
 });
 

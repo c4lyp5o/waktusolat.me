@@ -19,6 +19,7 @@ services:
     environment:
       NODE_ENV: production
       DB_PATH: /app/storage/visitors.sqlite
+      # TRUSTED_PROXIES: private   # the default; README, "Run behind a reverse proxy"
     volumes:
       # The visitor database and the prayer times fetched from JAKIM. Do not
       # mount over /app/db or /app/data: they hold code and tracked data.

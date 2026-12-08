@@ -68,7 +68,8 @@ The container runs as **`bun` (uid 1000)**, not root, so the folders must be own
 waktusolat.me works behind any reverse proxy (Traefik, Caddy, nginx, a cloud load balancer) or none. Point the proxy at port 5000 of the container.
 
 - **HTTPS**: serve it over HTTPS. Nothing in the app needs a setting for it.
-- **Client IP**: nothing to set. The app takes the client IP from the **last** `X-Forwarded-For` hop, the one your proxy appends, and only when the connection comes from a private or loopback address. A connection from a public address uses its own socket address and can't spoof the header. Don't publish the container port to the internet directly.
+- **Client IP**: nothing to set for a proxy on the same Docker network or LAN. waktusolat.me reads `X-Forwarded-For` from private and loopback peers (`TRUSTED_PROXIES=private`, the default). For a proxy elsewhere, set `TRUSTED_PROXIES` to its address or subnet; `none` turns forwarding headers off.
+- **Close the port**: with a proxy in front, don't publish port 5000 to the network. Remove `ports:` or bind it to `127.0.0.1`. Otherwise someone can reach waktusolat.me around the proxy and choose their own IP.
 - **Secrets.** Keep `ADMIN_API_KEY` in the server's environment, not in the image. `.env` is in `.dockerignore`, so nothing in it can be baked into a published image; the staging build gets what it needs as a build argument, not as a file.
 - **Prayer data.** Zone files are fetched from JAKIM at runtime, never at build time. The server checks every 6 hours and refetches any zone whose data no longer covers today. JAKIM publishes one year at a time, so for a day or two around 1 January the last known day is served until the new year is published.
 

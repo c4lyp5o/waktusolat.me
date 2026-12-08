@@ -16,7 +16,8 @@ import {
 	TYPING_MIN_INTERVAL_MS,
 	validateChatMessage,
 } from "./utils/chatLimits.js";
-import { CLIENT_IP_HEADER, resolveClientIp } from "./utils/clientIp.js";
+import { describeTrustedProxies, resolveClientIp } from "./utils/clientIp.js";
+import { CLIENT_IP_HEADER } from "./utils/clientIpHeader.js";
 import logger from "./utils/logger.js";
 import { isRateLimited, RateLimiter } from "./utils/rateLimit.js";
 import { readBody } from "./utils/readBody.js";
@@ -101,10 +102,12 @@ const httpServer = createServer((req, res) => {
 			for (const [k, v] of Object.entries(req.headers)) {
 				if (v) headers.set(k, v);
 			}
-			// Overwrites any client-sent value — see utils/clientIp.js.
+			// Overwrites any client-sent value. The ez standard rule in
+			// utils/clientIp.js: X-Forwarded-For only from a trusted proxy
+			// (TRUSTED_PROXIES, default private), walked from the right.
 			headers.set(
 				CLIENT_IP_HEADER,
-				resolveClientIp(req.socket.remoteAddress, req.headers["x-forwarded-for"]),
+				resolveClientIp(req.socket.remoteAddress, req.headers["x-forwarded-for"]) ?? "unknown",
 			);
 			const request = new Request(url, {
 				method,
@@ -195,6 +198,8 @@ io.on("connection", (socket) => {
 		}
 	});
 });
+
+logger.info(`[app] ${describeTrustedProxies()}`);
 
 httpServer.listen(PORT, () => {
 	logger.info(

@@ -8,7 +8,7 @@ import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import initializeDatabase from "../db/db.js";
 import { isAdmin } from "../middlewares/auth.js";
 import { DEFAULT_TEMA, TEMA_IDS } from "../shared/temas.js";
-import { CLIENT_IP_HEADER } from "../utils/clientIp.js";
+import { CLIENT_IP_HEADER } from "../utils/clientIpHeader.js";
 import logger from "../utils/logger.js";
 import { RateLimiter } from "../utils/rateLimit.js";
 import { ZONES } from "./zones.js";

@@ -2,6 +2,11 @@
 
 All notable changes to this project. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- **One client-IP rule across the ez apps.** `TRUSTED_PROXIES` (default `private`, the same peers as before) names the proxies whose `X-Forwarded-For` is read; set addresses or CIDR blocks to trust only your proxy, or `none` to turn it off. The client is the rightmost hop that is not a trusted proxy, so a chain of proxies now resolves to the real client instead of the nearest proxy. A malformed value stops the start, and the effective value is logged at startup. Link-local `fe80::` peers are no longer trusted.
+
 ## [2.2.0] — 2026-11-23
 
 The theme reset: one **tema** per mosque and per visitor, painting every surface — the website, the landscape TV and the tall panel. Spec: [`SPEC-tema-bundles.md`](SPEC-tema-bundles.md).
