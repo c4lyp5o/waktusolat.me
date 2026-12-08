@@ -1,6 +1,6 @@
 {
 	"name": "waktusolat.me",
-	"version": "2.1.1",
+	"version": "2.1.2",
 	"description": "waktusolat.me frontend and backend",
 	"type": "module",
 	"main": "server.js",
