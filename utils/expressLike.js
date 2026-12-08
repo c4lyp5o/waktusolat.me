@@ -12,7 +12,7 @@
  *   write, end, setHeader, getHeaders, redirect.
  */
 import path from "node:path";
-import { CLIENT_IP_HEADER } from "./clientIp.js";
+import { CLIENT_IP_HEADER } from "./clientIpHeader.js";
 
 function headersToObject(headers) {
 	if (headers instanceof Headers) {

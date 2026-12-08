@@ -1,7 +1,7 @@
 // Programmes (SPEC-programmes.md): CRUD under the mosque's token, the 7-day
 // upcoming feed in Malaysia dates, and the speaker photo.
 import { afterEach, beforeEach, describe, expect, setSystemTime, test } from "bun:test";
-import { CLIENT_IP_HEADER } from "../utils/clientIp.js";
+import { CLIENT_IP_HEADER } from "../utils/clientIpHeader.js";
 import { RateLimiter } from "../utils/rateLimit.js";
 import { call } from "./app.js";
 
