@@ -24,7 +24,11 @@ export const changeZoneLink = (
 );
 
 export default function ZonePrayerTimes() {
-	const zone = useParams().zone.toLowerCase();
+	return <ZonePage zone={useParams().zone.toLowerCase()} />;
+}
+
+// Also the home page of a visitor whose zone is remembered (Landing.jsx).
+export function ZonePage({ zone }) {
 	const [tema, setTema] = useState(currentTema);
 
 	useEffect(() => {

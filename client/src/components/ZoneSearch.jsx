@@ -1,5 +1,5 @@
 // ZoneSearch.jsx — find your zone by typing ("gomb", "kl", "johor"), or by
-// tapping a state when the box is empty. Replaces the 57-row scroll.
+// tapping a state when the box is empty. Replaces the 69-row scroll.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import { mosqueFor } from "../lib/mosques.js";
