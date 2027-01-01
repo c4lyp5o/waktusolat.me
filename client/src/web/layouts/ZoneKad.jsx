@@ -3,7 +3,9 @@
 // countdown, then every other prayer as a white card with its name, jawi, time
 // and state. The hero is one of the seven — never repeated in the grid.
 import { Link } from "react-router";
+import TimesTable from "../../components/TimesTable.jsx";
 import { formatDate, formatTime } from "../../lib/waktu/format.js";
+import { mytIsoDate } from "../../lib/waktu/mytime.js";
 import { ORDER, prayerJawi, prayerLabel } from "../../lib/waktu/names.js";
 import { useZoneSchedule } from "../useZoneSchedule.js";
 
@@ -93,10 +95,8 @@ export default function ZoneKad({ zone, changeZone, temaButton }) {
 					</p>
 				</div>
 				<div className="kad-foot">
-					<span>
-						Azan {shown.estimate ? "~" : ""}· Iqamah {shown.estimate ? "~" : ""}
-						{formatTime(shown.iqamah)}
-					</span>
+					{/* The site never shows an iqamah: that is the mosque's own setting. */}
+					<span>Azan</span>
 					<b>
 						{shown.estimate ? "~" : ""}
 						{formatTime(shown.azan)}
@@ -125,6 +125,8 @@ export default function ZoneKad({ zone, changeZone, temaButton }) {
 					</article>
 				))}
 			</div>
+
+			<TimesTable zone={zone} todayIso={mytIsoDate(now)} className="mt-10" />
 		</main>
 	);
 }

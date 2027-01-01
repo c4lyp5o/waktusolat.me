@@ -3,7 +3,7 @@
 
 import { Database } from "bun:sqlite";
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { TEMA_IDS } from "../shared/temas.js";
+import { TV_TEMAS } from "../shared/temas.js";
 import { CLIENT_IP_HEADER } from "../utils/clientIpHeader.js";
 import { RateLimiter } from "../utils/rateLimit.js";
 import { call, dbPath } from "./app.js";
@@ -77,7 +77,7 @@ describe("create and read", () => {
 		const res = await patch(data.mosque.id, data.token, { tema: "langit" });
 		expect(res.status).toBe(200);
 		expect((await res.json()).tema).toBe("langit");
-		for (const tema of ["dark", "SONGKET", "", null, 1, "papan "]) {
+		for (const tema of ["dark", "poster", "SONGKET", "", null, 1, "papan "]) {
 			const bad = await patch(data.mosque.id, data.token, { tema });
 			expect(bad.status).toBe(400);
 			expect((await bad.json()).field).toBe("tema");
@@ -86,7 +86,7 @@ describe("create and read", () => {
 	});
 
 	test("every registered tema is accepted, so the registry cannot drift", async () => {
-		for (const tema of TEMA_IDS) {
+		for (const tema of TV_TEMAS) {
 			const made = await create({ name: `Masjid ${tema}`, zone: "sgr01", tema });
 			expect(made.res.status).toBe(201);
 			expect(made.data.mosque.tema).toBe(tema);

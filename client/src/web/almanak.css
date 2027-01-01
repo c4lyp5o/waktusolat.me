@@ -1,21 +1,23 @@
 /* almanak.css — the printed-almanac zone page (S5b, draft 01). Layout only:
- * every colour is a token, so Takwim paints it as paper and Papan as the green
- * board. Loaded for every tema but only matched by the almanak page, which the
+ * every colour is a token, so Takwim paints it as paper and Malam as a
+ * dark rail. Loaded for every tema but only matched by the almanak page, which the
  * sky page never renders. */
 
 .almanak {
 	--rule: color-mix(in srgb, var(--ink) 22%, transparent);
 }
 
-/* A double rule under the masthead: the printed almanac's tell. */
 .almanak-rule {
 	margin: 0;
 	border: 0;
 	border-top: 1px solid var(--line);
 }
 
+/* A double rule under the masthead: the printed almanac's tell.
+   The space is set here: this sheet is unlayered, so a margin utility on the
+   element would lose to it. */
 .almanak-rule-double {
-	margin: 0;
+	margin: 1.25rem 0 0;
 	border: 0;
 	border-top: 3px double var(--rule);
 }

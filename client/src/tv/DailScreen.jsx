@@ -29,7 +29,7 @@ export default function DailScreen({
 				hijri={today.hijri}
 				notice={notice}
 			/>
-			<DayDial times={rows.times} now={now} state={state} variant="tv" />
+			<DayDial times={rows.times} now={now} state={state} />
 			<PrayerList {...rows} estimate={estimate} jawi status now={now} />
 			<Banner programmes={programmes} now={now} />
 		</>

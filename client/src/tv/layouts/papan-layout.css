@@ -132,8 +132,9 @@
 .tv[data-layout="papan"] .tv-row[data-state="current"] .tv-row-time {
 	font-weight: 600;
 }
-.tv[data-layout="papan"] .tv-row[data-advisory] > span:first-child,
 .tv[data-layout="papan"] .tv-row[data-advisory] .tv-row-time {
+	padding-top: 0.9vh;
+	padding-bottom: 0.9vh;
 	font-size: 5.4vh;
 }
 

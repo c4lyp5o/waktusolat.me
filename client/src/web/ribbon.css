@@ -1,6 +1,5 @@
-/* ribbon.css — the day band, both sizes. The gradient is the sky's own arc
-   (night, dawn, day, dusk, night) drawn as a strip; the marker is the clock.
-   Loaded once; the variants only change scale. */
+/* ribbon.css — the day band on the Jalur board. The gradient is the sky's own arc
+   (night, dawn, day, dusk, night) drawn as a strip; the marker is the clock. */
 
 .ribbon {
 	--ribbon-gradient: linear-gradient(
@@ -143,25 +142,10 @@
 	color: var(--faint);
 }
 
-/* ---- web ---------------------------------------------------------------- */
-.ribbon-web {
-	margin: 1.6rem 0 0.4rem;
-}
-.ribbon-web .ribbon-marks {
-	height: 10.6rem;
-}
-.ribbon-row0 {
-	top: 0;
-}
-.ribbon-row1 {
-	top: 3.6rem;
-}
-.ribbon-row2 {
-	top: 7.2rem;
-}
-
 /* ---- tv ----------------------------------------------------------------- */
+/* The board names its ink --text; the site's --ink is dark here. */
 .ribbon-tv {
+	--ink: var(--text);
 	margin: 0;
 }
 .ribbon-tv .ribbon-bar {
@@ -197,16 +181,7 @@
 .ribbon-tv .ribbon-now-time {
 	font-size: 1.5vh;
 }
-
-@media (max-width: 640px) {
-	.ribbon-web .ribbon-mark {
-		width: 4.4rem;
-		font-size: 9.5px;
-	}
-	.ribbon-web .ribbon-mark .ribbon-time {
-		font-size: 11px;
-	}
-	.ribbon-web .ribbon-mark .ribbon-jawi {
-		display: none;
-	}
+.ribbon-tv .ribbon-mark[data-state="next"],
+.ribbon-tv .ribbon-mark[data-state="next"] .ribbon-time {
+	color: var(--accent);
 }

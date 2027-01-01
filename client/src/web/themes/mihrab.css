@@ -38,10 +38,10 @@ html[data-tema="mihrab"] body {
 html[data-tema="mihrab"] .mihrab-head {
 	display: flex;
 	justify-content: space-between;
-	align-items: baseline;
+	align-items: center;
 	gap: 1rem;
-	font-size: 10px;
-	letter-spacing: 0.2em;
+	font-size: 12px;
+	letter-spacing: 0.1em;
 	text-transform: uppercase;
 	color: var(--muted);
 }
@@ -53,9 +53,8 @@ html[data-tema="mihrab"] .mihrab-head b {
 
 html[data-tema="mihrab"] .mihrab-actions {
 	display: flex;
-	justify-content: flex-end;
-	gap: 10px;
-	margin-top: 4px;
+	flex: none;
+	gap: 12px;
 }
 
 html[data-tema="mihrab"] .mihrab-actions > button,
@@ -67,9 +66,9 @@ html[data-tema="mihrab"] .mihrab-actions > a {
 	border: 0;
 	border-radius: 0;
 	background: none;
-	font-size: 10px;
+	font-size: 12px;
 	font-weight: 600;
-	letter-spacing: 0.16em;
+	letter-spacing: 0.08em;
 	text-transform: uppercase;
 	color: var(--faint);
 	text-decoration: underline;
@@ -87,7 +86,7 @@ html[data-tema="mihrab"] .mihrab-date {
 	margin-top: 22px;
 	text-align: center;
 	font-family: var(--font-serif);
-	font-size: 13px;
+	font-size: 15px;
 	font-style: italic;
 	color: var(--muted);
 }
@@ -131,7 +130,7 @@ html[data-tema="mihrab"] .mihrab-jawi {
 html[data-tema="mihrab"] .mihrab-nm {
 	position: relative;
 	margin-top: 12px;
-	font-size: 12px;
+	font-size: 14px;
 	letter-spacing: 0.3em;
 	text-transform: uppercase;
 	color: var(--ink);
@@ -150,7 +149,7 @@ html[data-tema="mihrab"] .mihrab-cd {
 
 html[data-tema="mihrab"] .mihrab-in {
 	position: relative;
-	font-size: 10.5px;
+	font-size: 13px;
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
 	color: var(--muted);
@@ -179,8 +178,8 @@ html[data-tema="mihrab"] .mihrab-line i {
 }
 
 html[data-tema="mihrab"] .mihrab-line span {
-	font-size: 10px;
-	letter-spacing: 0.28em;
+	font-size: 12px;
+	letter-spacing: 0.2em;
 	text-transform: uppercase;
 }
 
@@ -209,7 +208,7 @@ html[data-tema="mihrab"] .mihrab-times .mihrab-n {
 html[data-tema="mihrab"] .mihrab-ar {
 	margin-left: 9px;
 	font-family: "Noto Naskh Arabic Variable", serif;
-	font-size: 12px;
+	font-size: 15px;
 	color: var(--faint);
 }
 
@@ -232,7 +231,7 @@ html[data-tema="mihrab"] .mihrab-times li[data-state="passed"] .mihrab-t {
 
 html[data-tema="mihrab"] .mihrab-times li[data-advisory] .mihrab-n,
 html[data-tema="mihrab"] .mihrab-times li[data-advisory] .mihrab-t {
-	font-size: 14px;
+	font-size: 16px;
 	color: var(--faint);
 }
 
@@ -251,8 +250,8 @@ html[data-tema="mihrab"] .mihrab-times li[data-state="current"] .mihrab-t {
 html[data-tema="mihrab"] .mihrab-foot {
 	padding-top: 14px;
 	text-align: center;
-	font-size: 9.5px;
-	letter-spacing: 0.2em;
+	font-size: 12px;
+	letter-spacing: 0.12em;
 	text-transform: uppercase;
 	color: var(--faint);
 }

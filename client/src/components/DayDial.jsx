@@ -2,8 +2,8 @@
 // the day has gone, the hub answers the question (prayer, countdown, azan),
 // and the two prayers either side of the next one sit at the hub's shoulders.
 //
-// One component for the phone page and the board: `variant` changes the size
-// only; the maths is lib/waktu/ribbon.js, so the arc and the ribbon agree.
+// Used by the Dail board; the maths is lib/waktu/ribbon.js, so the arc and the
+// ribbon agree.
 
 import { formatCountdown, formatTime } from "../lib/waktu/format.js";
 import { ORDER, prayerJawi } from "../lib/waktu/names.js";
@@ -17,14 +17,14 @@ function neighbour(times, now, direction) {
 	return key ? { key, time: times[key] } : null;
 }
 
-export default function DayDial({ times, now, state, variant = "web" }) {
+export default function DayDial({ times, now, state }) {
 	const pct = dayPercent(now);
 	const prev = neighbour(times, now, "prev");
 	const nextNext = neighbour(times, now, "next");
 	const iqamah = state.iqamah && state.iqamah !== state.azan ? state.iqamah : null;
 
 	return (
-		<div className={`dial dial-${variant}`} role="img" aria-label="Kitaran hari ini">
+		<div className="dial dial-tv" role="img" aria-label="Kitaran hari ini">
 			<div className="dial-ring" style={{ "--dial-pct": `${pct}%` }} />
 			<div className="dial-hub">
 				<span className="dial-k">

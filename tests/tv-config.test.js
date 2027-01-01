@@ -72,11 +72,6 @@ describe("parseConfig", () => {
 			"program",
 			"sorotan",
 			"senyap",
-			"siang",
-			"poster",
-			"editorial",
-			"mihrab",
-			"kad",
 			"papan",
 		]);
 		expect(parse("").tema).toBe("langit");

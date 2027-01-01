@@ -9,20 +9,23 @@
 	grid-template-rows: auto minmax(0, 1fr) auto;
 	gap: 0 5vh;
 	height: 100%;
-	overflow: hidden;
 }
 
+/* Past the padding and the burn-in drift, so no edge ever shows; .tv clips. */
 .tv[data-layout="kaca"] .tv-photo,
 .tv[data-layout="kaca"] .tv-veil {
+	--bleed-x: calc(var(--pad-x) + 3vh);
+	--bleed-y: calc(var(--pad-y) + 3vh);
 	position: absolute;
-	inset: 0;
+	inset: calc(-1 * var(--bleed-y)) calc(-1 * var(--bleed-x));
 	z-index: 0;
 	pointer-events: none;
 }
 
 .tv[data-layout="kaca"] .tv-photo {
-	width: 100%;
-	height: 100%;
+	width: calc(100% + 2 * var(--bleed-x));
+	max-width: none;
+	height: calc(100% + 2 * var(--bleed-y));
 	object-fit: cover;
 	object-position: 50% 45%;
 }
@@ -121,8 +124,11 @@
 
 /* The panel: the day, in a sheet of glass. */
 .tv[data-layout="kaca"] .tv-kaca-panel {
-	align-self: end;
-	padding: 2.2vh 2.6vh 1.4vh;
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr);
+	min-height: 0;
+	margin-bottom: 2.4vh;
+	padding: 2vh 2.6vh 0.8vh;
 	border: 1px solid var(--line);
 	border-radius: 2.6vh;
 	background: var(--surface);
@@ -139,15 +145,20 @@
 	letter-spacing: 0.18em;
 	text-transform: uppercase;
 }
+/* Seven equal rows in whatever the header and the banner leave. */
+.tv[data-layout="kaca"] .tv-list {
+	display: grid;
+	grid-template-rows: repeat(7, minmax(0, 1fr));
+	min-height: 0;
+}
 .tv[data-layout="kaca"] .tv-row {
 	display: grid;
-	grid-template-areas:
-		"name status time"
-		"jawi status time";
-	grid-template-columns: minmax(0, 1fr) 12vh auto;
+	grid-template-areas: "name jawi status time";
+	grid-template-columns: auto minmax(0, 1fr) auto auto;
+	align-content: center;
 	align-items: baseline;
 	gap: 0.3vh 2vh;
-	padding: 1.1vh 0;
+	padding: 0;
 	background: none;
 	border-bottom: 1px solid rgb(246 243 236 / 0.09);
 	border-radius: 0;
@@ -163,6 +174,7 @@
 }
 .tv[data-layout="kaca"] .tv-row-jawi {
 	grid-area: jawi;
+	justify-self: start;
 	font-family: "Noto Naskh Arabic Variable", serif;
 	font-size: 2vh;
 	line-height: 1.2;

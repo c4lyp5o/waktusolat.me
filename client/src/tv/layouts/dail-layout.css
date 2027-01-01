@@ -55,19 +55,23 @@
 	justify-self: center;
 }
 
+/* Seven equal rows in whatever the header and the banner leave. */
 .tv[data-layout="dail"] .tv-list {
-	align-self: center;
-	border-top: 1px solid var(--text);
+	display: grid;
+	grid-template-rows: repeat(7, minmax(0, 1fr));
+	min-height: 0;
+}
+.tv[data-layout="dail"] .tv-row:last-child {
+	border-bottom: 0;
 }
 .tv[data-layout="dail"] .tv-row {
 	display: grid;
-	grid-template-areas:
-		"name status time"
-		"jawi status time";
-	grid-template-columns: minmax(0, 1fr) 13vh auto;
+	grid-template-areas: "name jawi status time";
+	grid-template-columns: auto minmax(0, 1fr) auto auto;
+	align-content: center;
 	align-items: baseline;
 	gap: 0.3vh 2.4vh;
-	padding: 1.35vh 0.4vh;
+	padding: 0 0.4vh;
 	background: none;
 	border-bottom: 1px solid var(--line);
 	border-radius: 0;
@@ -82,6 +86,7 @@
 }
 .tv[data-layout="dail"] .tv-row-jawi {
 	grid-area: jawi;
+	justify-self: start;
 	font-family: "Noto Naskh Arabic Variable", serif;
 	font-size: 2.1vh;
 	line-height: 1.2;

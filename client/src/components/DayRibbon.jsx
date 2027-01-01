@@ -1,21 +1,18 @@
 // DayRibbon.jsx — the day as one band: a gradient from midnight to midnight,
 // a marker at the visitor's clock, and the five prayers marked on it. Used by
-// the Jalur TV layout and the Jalur web page from one implementation, so the
-// two can never disagree about where a prayer sits.
-//
-// `variant` only changes the sizes and which side the labels sit on: the
-// geometry is the same maths (lib/waktu/ribbon.js).
+// the Jalur board; the geometry is lib/waktu/ribbon.js.
 
 import { formatTime } from "../lib/waktu/format.js";
 import { clockPercent, dayPercent, ribbonMarks } from "../lib/waktu/ribbon.js";
 
-export default function DayRibbon({ times, now, variant = "web" }) {
+export default function DayRibbon({ times, now }) {
 	const marks = ribbonMarks(times, now);
+	const next = marks.filter((m) => !m.past).sort((a, b) => a.time - b.time)[0]?.key;
 	const pct = dayPercent(now);
 	const hours = [0, 3, 6, 9, 12, 15, 18, 21, 24];
 
 	return (
-		<section className={`ribbon ribbon-${variant}`} aria-label="Garis masa hari ini">
+		<section className="ribbon ribbon-tv" aria-label="Garis masa hari ini">
 			<div className="ribbon-track">
 				<div className="ribbon-bar" />
 				<span className="ribbon-now" style={{ left: `${pct}%` }}>
@@ -36,7 +33,7 @@ export default function DayRibbon({ times, now, variant = "web" }) {
 					<li
 						key={m.key}
 						className={`ribbon-mark ribbon-row${m.row}`}
-						data-state={m.past ? "past" : "upcoming"}
+						data-state={m.past ? "past" : m.key === next ? "next" : "upcoming"}
 						style={{ left: `${m.left}%` }}
 					>
 						<span className="ribbon-name">{m.label}</span>

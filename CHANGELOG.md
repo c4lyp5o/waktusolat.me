@@ -5,7 +5,22 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 ## [Unreleased]
 
 ### Changed
+- **Six temas on the website:** Langit, Takwim, Malam, Poster, Mihrab and Kad. Jalur, Dail, Kaca and Papan stay as TV boards; their site pages were one layout in four colours. A visitor who had chosen a removed one gets Langit.
+- **A mosque can only choose a tema that has a board.** Poster, Mihrab and Kad drew Langit on a TV, so the editor no longer offers them and the API answers `400` for them. A mosque that had saved one shows Langit and can be saved again.
+- **The Tema and Tukar zon buttons sit top right on every page**, clear of the date and the rule, and are at least 40 px tall.
+- Poster, Mihrab and Kad end with the week and month table like the other pages, and their smallest text is 12 px (it was 8.5 to 10.5 px).
 - **One client-IP rule across the ez apps.** `TRUSTED_PROXIES` (default `private`, the same peers as before) names the proxies whose `X-Forwarded-For` is read; set addresses or CIDR blocks to trust only your proxy, or `none` to turn it off. The client is the rightmost hop that is not a trusted proxy, so a chain of proxies now resolves to the real client instead of the nearest proxy. A malformed value stops the start, and the effective value is logged at startup. Link-local `fe80::` peers are no longer trusted.
+
+### Removed
+- Temas Siang and Editorial.
+
+### Fixed
+- Jalur board: the coming prayers' times were dark ink on black and could not be read. They use the board's ink now, with the next one in amber.
+- Dail and Kaca boards: the seven rows were taller than their space and ran over the header, the date and the banner. They now share the room there is, with the jawi beside the name.
+- Kaca board: the photograph stopped short of the screen's edges.
+- Papan board: the Imsak and Syuruk labels were printed at twice the size of the others.
+- Kad: the card said "Azan · Iqamah" beside the azan time; the site has no iqamah. Its buttons ran off narrow phones.
+- The Takwim card in the site's menu showed the TV's black, not the page's cream.
 
 ## [2.2.0] — 2026-11-23
 

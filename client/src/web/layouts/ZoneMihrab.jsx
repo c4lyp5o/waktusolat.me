@@ -3,7 +3,9 @@
 // the prayer, the countdown and the azan; a ruled label divides it from the
 // day, which is listed in Newsreader with its jawi beside each name.
 import { Link } from "react-router";
+import TimesTable from "../../components/TimesTable.jsx";
 import { formatCountdown, formatDate, formatTime } from "../../lib/waktu/format.js";
+import { mytIsoDate } from "../../lib/waktu/mytime.js";
 import { ADVISORY, ORDER, prayerJawi, prayerLabel } from "../../lib/waktu/names.js";
 import { useZoneSchedule } from "../useZoneSchedule.js";
 
@@ -25,18 +27,15 @@ export default function ZoneMihrab({ zone, changeZone, temaButton }) {
 	}
 
 	const head = (
-		<>
-			<header className="mihrab-head">
-				<span>
-					<b>{zone.toUpperCase()}</b> · {info.negeri}
-				</span>
-				<span>{info.name.split(",")[0]}</span>
-			</header>
+		<header className="mihrab-head">
+			<span>
+				<b>{zone.toUpperCase()}</b> · {info.negeri}
+			</span>
 			<div className="mihrab-actions">
 				{temaButton}
 				{changeZone}
 			</div>
-		</>
+		</header>
 	);
 
 	if (!today) {
@@ -102,6 +101,8 @@ export default function ZoneMihrab({ zone, changeZone, temaButton }) {
 					</li>
 				))}
 			</ol>
+
+			<TimesTable zone={zone} todayIso={mytIsoDate(now)} className="mt-12" />
 
 			<footer className="mihrab-foot">
 				JAKIM · Waktu Malaysia · {formatTime(now).slice(0, 5)}

@@ -6,7 +6,9 @@
 //
 // Same data, same schedule maths as every other printed page: useZoneSchedule.
 import { Link } from "react-router";
+import TimesTable from "../../components/TimesTable.jsx";
 import { formatDate, formatTime } from "../../lib/waktu/format.js";
+import { mytIsoDate } from "../../lib/waktu/mytime.js";
 import { ADVISORY, ORDER, prayerJawi, prayerLabel } from "../../lib/waktu/names.js";
 import { useZoneSchedule } from "../useZoneSchedule.js";
 
@@ -49,18 +51,15 @@ export default function ZonePoster({ zone, changeZone, temaButton }) {
 		<>
 			<div className="poster-mast">
 				<span>
-					<b>Waktu Solat</b> · Malaysia
+					<b>{zone.toUpperCase()}</b> / {info.negeri}
 				</span>
-				<span>
-					{zone.toUpperCase()} / {info.negeri}
-				</span>
+				<div className="poster-actions">
+					{temaButton}
+					{changeZone}
+				</div>
 			</div>
 			<div className="poster-rule" />
 			<div className="poster-rule poster-rule-thin" />
-			<div className="poster-actions">
-				{temaButton}
-				{changeZone}
-			</div>
 		</>
 	);
 
@@ -125,6 +124,8 @@ export default function ZonePoster({ zone, changeZone, temaButton }) {
 					<span>Waktu Malaysia</span>
 				</li>
 			</ol>
+
+			<TimesTable zone={zone} todayIso={mytIsoDate(now)} className="mt-10" />
 
 			<footer className="poster-foot">
 				<span>

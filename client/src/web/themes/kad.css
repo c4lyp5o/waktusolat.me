@@ -33,6 +33,7 @@ html[data-tema="kad"] .kad-zone {
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
+	flex: 1 1 auto;
 	min-width: 0;
 }
 
@@ -44,13 +45,14 @@ html[data-tema="kad"] .kad-zone b {
 }
 
 html[data-tema="kad"] .kad-zone span {
-	font-size: 11.5px;
+	font-size: 13px;
 	color: var(--muted);
 }
 
 html[data-tema="kad"] .kad-actions {
 	display: flex;
 	align-items: center;
+	flex: none;
 	gap: 8px;
 }
 
@@ -60,14 +62,14 @@ html[data-tema="kad"] .kad-actions > a {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	min-height: 36px;
-	padding: 0 12px;
+	min-height: 40px;
+	padding: 0 14px;
 	border: 1px solid var(--line);
 	border-radius: 999px;
 	background: var(--surface);
-	font-size: 11px;
+	font-size: 13px;
 	font-weight: 600;
-	letter-spacing: 0.06em;
+	letter-spacing: 0;
 	color: var(--muted);
 	box-shadow: 0 1px 2px rgb(19 32 27 / 0.06);
 }
@@ -79,8 +81,8 @@ html[data-tema="kad"] .kad-actions > a:hover {
 }
 
 html[data-tema="kad"] .kad-date {
-	margin: 16px 4px 0;
-	font-size: 11px;
+	margin: 16px 0 0;
+	font-size: 12px;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 	color: var(--faint);
@@ -111,8 +113,8 @@ html[data-tema="kad"] .kad-hero::after {
 }
 
 html[data-tema="kad"] .kad-k {
-	font-size: 10px;
-	letter-spacing: 0.2em;
+	font-size: 12px;
+	letter-spacing: 0.16em;
 	text-transform: uppercase;
 	opacity: 0.75;
 }
@@ -134,9 +136,10 @@ html[data-tema="kad"] .kad-row h2 {
 
 html[data-tema="kad"] .kad-jawi {
 	display: block;
+	text-align: left;
 	margin-top: 7px;
 	font-family: "Noto Naskh Arabic Variable", serif;
-	font-size: 14px;
+	font-size: 17px;
 	font-weight: 400;
 	opacity: 0.8;
 }
@@ -152,7 +155,7 @@ html[data-tema="kad"] .kad-cd {
 
 html[data-tema="kad"] .kad-cd small {
 	margin-left: 5px;
-	font-size: 11px;
+	font-size: 14px;
 	font-weight: 600;
 	letter-spacing: 0.02em;
 	opacity: 0.8;
@@ -166,11 +169,11 @@ html[data-tema="kad"] .kad-foot {
 	margin-top: 18px;
 	padding-top: 12px;
 	border-top: 1px solid rgb(234 243 238 / 0.18);
-	font-size: 12px;
+	font-size: 14px;
 }
 
 html[data-tema="kad"] .kad-foot b {
-	font-size: 15px;
+	font-size: 17px;
 	font-weight: 600;
 	font-variant-numeric: tabular-nums;
 }
@@ -198,21 +201,21 @@ html[data-tema="kad"] .kad-n {
 	align-items: baseline;
 	justify-content: space-between;
 	gap: 8px;
-	font-size: 12.5px;
+	font-size: 15px;
 	font-weight: 500;
 	color: var(--ink);
 }
 
 html[data-tema="kad"] .kad-ar {
 	font-family: "Noto Naskh Arabic Variable", serif;
-	font-size: 10px;
+	font-size: 14px;
 	font-weight: 400;
 	color: var(--faint);
 }
 
 html[data-tema="kad"] .kad-t {
 	margin-top: 6px;
-	font-size: 21px;
+	font-size: 23px;
 	font-weight: 500;
 	letter-spacing: -0.02em;
 	font-variant-numeric: tabular-nums;
@@ -220,8 +223,8 @@ html[data-tema="kad"] .kad-t {
 }
 
 html[data-tema="kad"] .kad-s {
-	font-size: 9.5px;
-	letter-spacing: 0.1em;
+	font-size: 12px;
+	letter-spacing: 0.06em;
 	text-transform: uppercase;
 	color: var(--faint);
 }
@@ -233,7 +236,7 @@ html[data-tema="kad"] .kad-grid article[data-state="passed"] .kad-t {
 }
 
 html[data-tema="kad"] .kad-grid article[data-advisory] .kad-t {
-	font-size: 17px;
+	font-size: 19px;
 	font-weight: 400;
 	color: var(--muted);
 }

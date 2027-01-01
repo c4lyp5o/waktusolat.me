@@ -29,7 +29,7 @@ export default function JalurScreen({
 				notice={notice}
 			/>
 			<Lead now={now} state={state} />
-			<DayRibbon times={rows.times} now={now} variant="tv" />
+			<DayRibbon times={rows.times} now={now} />
 			<Banner programmes={programmes} now={now} />
 		</>
 	);

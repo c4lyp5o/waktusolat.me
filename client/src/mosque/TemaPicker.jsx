@@ -1,7 +1,7 @@
 // TemaPicker.jsx — the mosque's TV tema, as radio cards. Each card draws both
 // screens the tema owns: the landscape TV and the tall panel, straight from the
 // layouts named in the registry (shared/temas.js). A new tema appears here the
-// day it is registered, and a tema that changes layout changes its drawing.
+// day it is registered with a board, and a tema that changes layout changes its drawing.
 // The TV follows a saved change within a minute (its poll), with no reload.
 import { TEMAS } from "../../../shared/temas.js";
 import { LABEL } from "./ui.js";
@@ -522,7 +522,7 @@ export default function TemaPicker({ value, onChange }) {
 				Setiap tema melukis dua skrin: TV melintang dan panel menegak.
 			</p>
 			<div className="mt-2 grid gap-2 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4">
-				{TEMAS.map((tema) => (
+				{TEMAS.filter((tema) => tema.tv).map((tema) => (
 					<label
 						key={tema.id}
 						className="cursor-pointer rounded-2xl bg-surface p-1.5 ring-line transition-shadow has-[:checked]:ring-2 has-[:checked]:ring-ink has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent sm:p-2"

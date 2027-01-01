@@ -243,25 +243,24 @@ export default function ZoneTimes({ zone, changeZone, temaButton }) {
 
 	const found = days?.length ? dayFor(days, now) : null;
 	const header = (
-		<header className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 md:flex md:flex-wrap md:items-end md:justify-between md:gap-x-6 md:gap-y-3">
-			<div className="min-w-0">
+		<header className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 md:flex md:items-start md:justify-between md:gap-x-6">
+			{/* `contents` on a phone, so the area line can run under the buttons. */}
+			<div className="contents md:block md:min-w-0">
 				{/* The state is the title; the full area list (often long) follows.
 				    On a phone: three short lines so all seven times fit above the
 				    bottom bar (state shortened to "WP …", areas on one line). */}
-				<h1 className="text-xl font-semibold tracking-tight md:text-3xl">
-					<span className="md:hidden">
-						{info.negeri.replace("Wilayah Persekutuan", "WP")}
-						<span className="font-normal text-faint"> · {zone.toUpperCase()}</span>
-					</span>
+				<h1 className="min-w-0 self-center text-[clamp(1.05rem,5vw,1.25rem)] leading-tight font-semibold tracking-tight md:text-3xl">
+					<span className="md:hidden">{info.negeri.replace("Wilayah Persekutuan", "WP")}</span>
 					<span className="hidden md:inline">{info.negeri}</span>
 				</h1>
-				<p className="mt-0.5 truncate text-[15px] text-muted md:mt-1 md:max-w-2xl md:whitespace-normal md:text-[17px]">
+				<p className="col-span-2 row-start-2 mt-1 truncate text-[15px] text-muted md:mt-1 md:max-w-2xl md:whitespace-normal md:text-[17px]">
+					<span className="text-faint md:hidden">{zone.toUpperCase()} · </span>
 					{areaName(info.name)}{" "}
 					<span className="hidden text-faint md:inline">· {zone.toUpperCase()}</span>
 				</p>
 			</div>
-			<div className="flex items-center gap-4">
-				<p className="hidden text-[15px] text-muted md:block md:text-right">
+			<div className="col-start-2 row-start-1 flex shrink-0 items-center gap-2">
+				<p className="mr-3 hidden text-[15px] text-muted md:block md:text-right">
 					{formatDate(now)}
 					{found?.day.hijri && (
 						<>

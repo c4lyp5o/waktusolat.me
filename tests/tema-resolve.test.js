@@ -1,5 +1,5 @@
 // S2/S5b: which tema paints the site. URL > remembered > default, and only a
-// tema with a site page (all three today) is ever eligible for the web.
+// tema with a site page is ever eligible for the web.
 import { describe, expect, test } from "bun:test";
 import { readSavedTema, resolveTema, saveTema, TEMA_KEY } from "../client/src/lib/tema.js";
 import { DEFAULT_TEMA, WEB_TEMAS } from "../shared/temas.js";
@@ -23,7 +23,7 @@ describe("resolveTema", () => {
 	test("URL wins, then the remembered choice, then the default", () => {
 		expect(resolveTema({ url: "langit", saved: null })).toBe("langit");
 		expect(resolveTema({ url: null, saved: "langit" })).toBe("langit");
-		expect(resolveTema({ url: "papan", saved: "langit" })).toBe("papan");
+		expect(resolveTema({ url: "malam", saved: "langit" })).toBe("malam");
 		expect(resolveTema({})).toBe(DEFAULT_TEMA);
 	});
 
@@ -35,26 +35,14 @@ describe("resolveTema", () => {
 	});
 
 	test("every tema with a site page is eligible, and only those", () => {
-		expect(WEB_TEMAS).toEqual([
-			"langit",
-			"takwim",
-			"malam",
-			"jalur",
-			"dail",
-			"kaca",
-			"siang",
-			"poster",
-			"editorial",
-			"mihrab",
-			"kad",
-			"papan",
-		]);
+		expect(WEB_TEMAS).toEqual(["langit", "takwim", "malam", "poster", "mihrab", "kad"]);
 		for (const id of WEB_TEMAS) {
 			expect(resolveTema({ url: id })).toBe(id);
 			expect(resolveTema({ saved: id })).toBe(id);
 		}
-		// A retired tema stays out even as the fallback.
+		// A board without a page, or a retired tema, stays out even as the fallback.
 		expect(resolveTema({ url: "songket" })).toBe(DEFAULT_TEMA);
+		expect(resolveTema({ saved: "papan" })).toBe(DEFAULT_TEMA);
 		expect(resolveTema({ fallback: "songket" })).toBe(DEFAULT_TEMA);
 	});
 });
@@ -69,8 +57,8 @@ describe("saveTema", () => {
 
 	test("painting tells the page, so it can swap without a reload", () => {
 		events.length = 0;
-		saveTema("papan", memoryStore());
-		expect(events.at(-1)).toBe("papan");
+		saveTema("malam", memoryStore());
+		expect(events.at(-1)).toBe("malam");
 	});
 
 	test("refuses a tema with no site page", () => {
