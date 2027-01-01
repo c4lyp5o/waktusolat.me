@@ -1,6 +1,6 @@
 {
 	"name": "waktusolat.me",
-	"version": "2.2.0",
+	"version": "2.2.1",
 	"description": "waktusolat.me frontend and backend",
 	"type": "module",
 	"main": "server.js",
@@ -31,7 +31,7 @@
 		"@apollo/server": "^5.5.4",
 		"@elysiajs/apollo": "^1.4.1",
 		"@elysiajs/cors": "^1.4.3",
-		"cpray": "^1.4.0",
+		"cpray": "^1.5.0",
 		"deadslog": "^2.0.0",
 		"elysia": "^1.4.34",
 		"graphql": "^17.2.0",

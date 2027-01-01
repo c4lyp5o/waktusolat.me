@@ -8,7 +8,7 @@
         "@apollo/server": "^5.5.4",
         "@elysiajs/apollo": "^1.4.1",
         "@elysiajs/cors": "^1.4.3",
-        "cpray": "^1.4.0",
+        "cpray": "^1.5.0",
         "deadslog": "^2.0.0",
         "elysia": "^1.4.34",
         "graphql": "^17.2.0",
@@ -203,7 +203,7 @@
 
     "cors": ["cors@2.8.6", "", { "dependencies": { "object-assign": "^4", "vary": "^1" } }, "sha512-tJtZBBHA6vjIAaF6EnIaq6laBBP9aq/Y3ouVJjEfoHbRBcHBAHYcMh/w8LDrk2PvIMMq8gmopa5D4V8RmbrxGw=="],
 
-    "cpray": ["cpray@1.4.0", "", {}, "sha512-M6evElY92m7Q9In8Y6ihP1Yy+JWIp6LGhATgSsayYLuuCrDYIH7SSqPEqvdbvocASZJFmx+QUV4ZxVhjxtKIKw=="],
+    "cpray": ["cpray@1.5.0", "", {}, "sha512-PhVTUPFONNWFHxKHVK0a/Z64FSELUcLmULSLwGPBbBVfy3zsqD4mrsuijdVo0KBIvNtyr9FvYtgzaikG2IcD+w=="],
 
     "cross-inspect": ["cross-inspect@1.0.1", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-Pcw1JTvZLSJH83iiGWt6fRcT+BjZlCDRVwYLbUcHzv/CRpB7r0MlSrGbIyQvVSNyGnbt7G4AXuyCiDR3POvZ1A=="],
 

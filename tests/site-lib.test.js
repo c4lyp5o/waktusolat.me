@@ -1,6 +1,6 @@
 // Site revamp: zone search, remembered zone.
 import { describe, expect, test } from "bun:test";
-import { loadZone, saveZone } from "../client/src/lib/zoneMemory.js";
+import { loadZone, mustRepick, saveZone } from "../client/src/lib/zoneMemory.js";
 import { buildZoneIndex, searchZones } from "../client/src/lib/zoneSearch.js";
 import { ZONES } from "../controllers/zones.js";
 
@@ -9,8 +9,10 @@ const codes = (q) => searchZones(index, q).map((z) => z.code);
 
 describe("searchZones", () => {
 	test("finds a district by a few letters of any word", () => {
-		expect(codes("gomb")).toEqual(["sgr01"]);
-		expect(codes("shah alam")).toEqual(["sgr01"]);
+		expect(codes("gomb")).toEqual(["sgr02"]);
+		expect(codes("shah alam")).toEqual(["sgr03"]);
+		expect(codes("kuching")).toEqual(["swk12"]);
+		expect(codes("miri")).toEqual(["swk05"]);
 		expect(codes("langk")).toEqual(["kdh06"]);
 	});
 
@@ -46,6 +48,16 @@ describe("searchZones", () => {
 	});
 });
 
+describe("JAKIM's zones", () => {
+	test("all 69, with the codes it reused for other places", () => {
+		expect(Object.keys(ZONES)).toHaveLength(69);
+		expect(ZONES.swk08.name).toContain("SIBU");
+		expect(ZONES.swk12.name).toContain("KUCHING");
+		expect(ZONES.sgr08.name).toBe("KLANG");
+		expect(ZONES.ngs03.name).toContain("SEREMBAN");
+	});
+});
+
 describe("zone memory", () => {
 	const store = () => {
 		const m = new Map();
@@ -56,6 +68,26 @@ describe("zone memory", () => {
 		const s = store();
 		saveZone(s, "WLY01");
 		expect(loadZone(s)).toBe("wly01");
+	});
+
+	test("asks again for a zone saved before JAKIM reused its code", () => {
+		const s = store();
+		s.m.set("waktu:zone", "swk08");
+		expect(loadZone(s)).toBeNull();
+		expect(mustRepick(s)).toBe(true);
+		saveZone(s, "swk12");
+		expect(loadZone(s)).toBe("swk12");
+		expect(mustRepick(s)).toBe(false);
+		// Chosen after the change, a reused code is right.
+		saveZone(s, "swk08");
+		expect(loadZone(s)).toBe("swk08");
+	});
+
+	test("keeps a saved zone whose area did not change", () => {
+		const s = store();
+		s.m.set("waktu:zone", "kdh06");
+		expect(loadZone(s)).toBe("kdh06");
+		expect(mustRepick(s)).toBe(false);
 	});
 
 	test("ignores junk and blocked storage", () => {

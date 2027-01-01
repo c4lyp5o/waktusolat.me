@@ -4,30 +4,20 @@ import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router";
 import tvDisplay from "../assets/tv-display.webp";
 import SkySheet from "../components/SkySheet.jsx";
-import ZoneAlmanak from "../components/ZoneAlmanak.jsx";
 import ZoneSearch from "../components/ZoneSearch.jsx";
-import ZoneTimes from "../components/ZoneTimes.jsx";
 import { safeStorage } from "../lib/storage.js";
-import { useTemaId } from "../lib/useTemaId.js";
-import { loadZone } from "../lib/zoneMemory.js";
+import { loadZone, mustRepick } from "../lib/zoneMemory.js";
 import { zoneIndex, zoneInfo } from "../lib/zones.js";
-import { changeZoneLink } from "./ZonePrayerTimes.jsx";
+import { ZonePage } from "./ZonePrayerTimes.jsx";
 
 export default function Landing() {
 	const [params] = useSearchParams();
-	const tema = useTemaId();
 	const remembered = useMemo(() => loadZone(safeStorage()), []);
+	const repick = useMemo(() => mustRepick(safeStorage()), []);
 	const picking = params.has("pilih") || !remembered || !zoneInfo(remembered);
 
-	// A returning visitor lands on their zona's page, in their tema: the sky
-	// page for Langit, the almanak for Takwim and Papan.
-	if (!picking) {
-		return tema === "langit" ? (
-			<ZoneTimes zone={remembered} changeZone={changeZoneLink} />
-		) : (
-			<ZoneAlmanak zone={remembered} tema={tema} changeZone={changeZoneLink} />
-		);
-	}
+	// A returning visitor lands on their zone's page, the same one as /times/:zone.
+	if (!picking) return <ZonePage zone={remembered} />;
 
 	return (
 		<SkySheet>
@@ -40,6 +30,12 @@ export default function Landing() {
 					<p className="mt-3 text-lg text-muted">
 						Terus dari JAKIM e-Solat, untuk {zoneIndex.length} zon di seluruh Malaysia.
 					</p>
+					{repick && (
+						<p role="status" className="mt-6 rounded-xl bg-raised p-4 text-[17px] text-ink">
+							JAKIM telah menyusun semula zon waktu solat. Sila pilih zon anda sekali lagi supaya
+							waktunya tepat.
+						</p>
+					)}
 					<div className="mt-10">
 						<ZoneSearch autoFocus={!remembered} />
 					</div>

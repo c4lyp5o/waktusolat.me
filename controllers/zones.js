@@ -1,6 +1,9 @@
 // zones.js — JAKIM e-Solat zone registry: code -> negeri + display name.
 // Kept free of data imports so scripts (data/getter.js) can use it cheaply.
-// KTN03 is omitted: JAKIM has published no record for it since 2026-09.
+// The names are JAKIM's list as of January 2027: 69 zones. It had reused old
+// codes for other places by then (SWK08 was Kuching, now Sibu), so check the
+// names as well as the codes whenever JAKIM changes its list. A code whose
+// area changes also goes into REUSED_CODES in client/src/lib/zoneMemory.js.
 
 export const ZONES = {
 	kdh01: { negeri: "Kedah", name: "KOTA SETAR, POKOK SENA DAN KUBANG PASU" },
@@ -12,16 +15,15 @@ export const ZONES = {
 	kdh07: { negeri: "Kedah", name: "GUNUNG JERAI" },
 	mlk01: { negeri: "Melaka", name: "SELURUH NEGERI MELAKA" },
 	ngs01: { negeri: "Negeri Sembilan", name: "JEMPOL DAN TAMPIN" },
-	ngs02: {
-		negeri: "Negeri Sembilan",
-		name: "PORT DICKSON, SEREMBAN, KUALA PILAH, JELEBU DAN REMBAU",
-	},
+	ngs02: { negeri: "Negeri Sembilan", name: "JELEBU, KUALA PILAH DAN REMBAU" },
+	ngs03: { negeri: "Negeri Sembilan", name: "PORT DICKSON DAN SEREMBAN" },
 	phg01: { negeri: "Pahang", name: "PULAU TIOMAN" },
-	phg02: { negeri: "Pahang", name: "ROMPIN, PEKAN, MUADZAM SHAH DAN KUANTAN" },
+	phg02: { negeri: "Pahang", name: "KUANTAN, PEKAN DAN MUADZAM SHAH" },
 	phg03: { negeri: "Pahang", name: "MARAN, CHENOR, TEMERLOH, BERA, JENGKA DAN JERANTUT" },
 	phg04: { negeri: "Pahang", name: "BENTONG, RAUB DAN LIPIS" },
 	phg05: { negeri: "Pahang", name: "BUKIT TINGGI, GENTING SEMPAH, DAN JANDA BAIK" },
 	phg06: { negeri: "Pahang", name: "CAMERON HIGHLANDS, BUKIT FRASER DAN GENTING HIGHLANDS" },
+	phg07: { negeri: "Pahang", name: "ROMPIN (MUKIM ROMPIN, MUKIM ENDAU DAN MUKIM PONTIAN)" },
 	prk01: { negeri: "Perak", name: "TAPAH, SLIM RIVER DAN TANJUNG MALIM" },
 	prk02: { negeri: "Perak", name: "IPOH, BATU GAJAH, KAMPAR, SG. SIPUT DAN KUALA KANGSAR" },
 	prk03: { negeri: "Perak", name: "PENGKALAN HULU, GERIK DAN LENGGONG" },
@@ -34,69 +36,91 @@ export const ZONES = {
 	prk07: { negeri: "Perak", name: "BUKIT LARUT" },
 	pls01: { negeri: "Perlis", name: "SELURUH NEGERI PERLIS" },
 	png01: { negeri: "Pulau Pinang", name: "SELURUH NEGERI PULAU PINANG" },
-	sgr01: {
-		negeri: "Selangor",
-		name: "HULU SELANGOR, GOMBAK, PETALING/SHAH ALAM, HULU LANGAT DAN SEPANG",
-	},
-	sgr02: { negeri: "Selangor", name: "SABAK BERNAM DAN KUALA SELANGOR" },
-	sgr03: { negeri: "Selangor", name: "KLANG DAN KUALA LANGAT" },
+	sgr01: { negeri: "Selangor", name: "HULU SELANGOR" },
+	sgr02: { negeri: "Selangor", name: "GOMBAK" },
+	sgr03: { negeri: "Selangor", name: "PETALING" },
+	sgr04: { negeri: "Selangor", name: "HULU LANGAT" },
+	sgr05: { negeri: "Selangor", name: "SEPANG" },
+	sgr06: { negeri: "Selangor", name: "SABAK BERNAM" },
+	sgr07: { negeri: "Selangor", name: "KUALA SELANGOR" },
+	sgr08: { negeri: "Selangor", name: "KLANG" },
+	sgr09: { negeri: "Selangor", name: "KUALA LANGAT" },
 	trg01: { negeri: "Terengganu", name: "KUALA TERENGGANU, MARANG DAN KUALA NERUS" },
 	trg02: { negeri: "Terengganu", name: "BESUT DAN SETIU" },
 	trg03: { negeri: "Terengganu", name: "HULU TERENGGANU" },
 	trg04: { negeri: "Terengganu", name: "DUNGUN DAN KEMAMAN" },
 	jhr01: { negeri: "Johor", name: "PULAU AUR DAN PULAU PEMANGGIL" },
-	jhr02: { negeri: "Johor", name: "KOTA TINGGI, MERSING DAN JOHOR BAHRU" },
+	jhr02: { negeri: "Johor", name: "JOHOR BAHRU, KOTA TINGGI, MERSING DAN KULAI" },
 	jhr03: { negeri: "Johor", name: "KLUANG DAN PONTIAN" },
-	jhr04: { negeri: "Johor", name: "BATU PAHAT, MUAR, SEGAMAT DAN GEMAS JOHOR" },
+	jhr04: { negeri: "Johor", name: "BATU PAHAT, MUAR, SEGAMAT, GEMAS JOHOR DAN TANGKAK" },
 	ktn01: {
 		negeri: "Kelantan",
-		name: "JAJAHAN KOTA BHARU, BACHOK, PASIR PUTEH, TUMPAT , PASIR MAS, TANAH MERAH, MACHANG KUALA KRAI DAN GUA MUSANG (DAERAH CHIKU)",
+		name: "BACHOK, KOTA BHARU, MACHANG, PASIR MAS, PASIR PUTEH, TANAH MERAH, TUMPAT, KUALA KRAI DAN MUKIM CHIKU",
+	},
+	ktn02: {
+		negeri: "Kelantan",
+		name: "GUA MUSANG (DAERAH GALAS DAN BERTAM), JELI DAN JAJAHAN KECIL LOJING",
 	},
 	sbh01: {
 		negeri: "Sabah",
-		name: "BAHAGIAN SANDAKAN (TIMUR) BANDAR SANDAKAN, BUKIT GARAM, SEMAWANG, TEMANGGONG DAN TAMBISAN",
+		name: "BAHAGIAN SANDAKAN (TIMUR), TOMANGGONG, SUKAU, BANDAR SANDAKAN, SAMAWANG, KOTA KINABATANGAN DAN BUKIT GARAM",
 	},
 	sbh02: {
 		negeri: "Sabah",
-		name: "BAHAGIAN SANDAKAN (BARAT) PINANGAH, TERUSAN, BELURAN, KUAMUT DAN TELUPID",
+		name: "BAHAGIAN SANDAKAN (BARAT), TERUSAN, BELURAN, KUAMUT, JAMBONGAN, PAITAN, TELUPID, TONGOD DAN PINANGAH",
 	},
 	sbh03: {
 		negeri: "Sabah",
-		name: "BAHAGIAN TAWAU (TIMUR) LAHAD DATU, KUNAK, SILABUKAN, TUNGKU, SAHABAT, DAN SEMPORNA",
+		name: "BAHAGIAN TAWAU (TIMUR), TAMBISAN, SAHABAT, TUNGKU, SEMPORNA, SILABUKAN, KUNAK DAN LAHAD DATU",
 	},
 	sbh04: {
 		negeri: "Sabah",
-		name: "BAHAGIAN TAWAU (BARAT), BANDAR TAWAU, BALONG, MEROTAI DAN KALABAKAN",
+		name: "BAHAGIAN TAWAU (BARAT), BALUNG, BANDAR TAWAU, PULAU SEBATIK, MEROTAI DAN KALABAKAN",
 	},
-	sbh05: { negeri: "Sabah", name: "BAHAGIAN KUDAT KUDAT, KOTA MARUDU, PITAS DAN PULAU BANGGI" },
+	sbh05: {
+		negeri: "Sabah",
+		name: "BAHAGIAN KUDAT, PULAU BANGGI, PITAS, KOTA MARUDU, MATUNGGONG DAN KUDAT",
+	},
 	sbh06: { negeri: "Sabah", name: "GUNUNG KINABALU" },
 	sbh07: {
 		negeri: "Sabah",
-		name: "BAHAGIAN PANTAI BARAT KOTA KINABALU, PENAMPANG, TUARAN, PAPAR, KOTA BELUD, PUTATAN DAN RANAU",
+		name: "BAHAGIAN PANTAI BARAT, RANAU, KOTA BELUD, TUARAN, TAMPARULI, KOTA KINABALU, PUTATAN, PENAMPANG DAN PAPAR",
 	},
 	sbh08: {
 		negeri: "Sabah",
-		name: "BAHAGIAN PEDALAMAN (ATAS) PENSIANGAN, KENINGAU, TAMBUNAN DAN NABAWAN",
+		name: "BAHAGIAN PEDALAMAN (ATAS), PENSIANGAN, NABAWAN, SOOK, SEPULUT, TAMBUNAN DAN KENINGAU",
 	},
 	sbh09: {
 		negeri: "Sabah",
-		name: "BAHAGIAN PEDALAMAN (BAWAH) SIPITANG, MEMBAKUT, BEAUFORT, KUALA PENYU, WESTON, TENOM DAN LONG PA SIA",
+		name: "BAHAGIAN PEDALAMAN (BAWAH), TENOM, LONG PA SIA, MEMBAKUT, BEAUFORT, KUALA PENYU, WESTON, MENUMBOK DAN SIPITANG",
 	},
-	swk01: { negeri: "Sarawak", name: "LIMBANG, SUNDAR, TRUSAN DAN LAWAS" },
-	swk02: { negeri: "Sarawak", name: "NIAH, SIBUTI, MIRI, BEKENU DAN MARUDI" },
-	swk03: { negeri: "Sarawak", name: "TATAU, SUAI, BELAGA, PANDAN, SEBAUH, BINTULU" },
-	swk04: {
+	swk01: { negeri: "Sarawak", name: "BARIO DAN BA'KELALAN" },
+	swk02: { negeri: "Sarawak", name: "MERAPOK" },
+	swk03: { negeri: "Sarawak", name: "LAWAS, SUNDAR, TRUSAN, LIMBANG DAN NANGA MENDAMIT" },
+	swk04: { negeri: "Sarawak", name: "SUNGAI ASAP, LONG MURUM, LONG BUSANG DAN BELAGA" },
+	swk05: {
 		negeri: "Sarawak",
-		name: "IGAN, KANOWIT, SIBU, DALAT, OYA, BALINGIAN, MUKAH, KAPIT DAN SONG",
+		name: "MIRI, BEKENU, SIBUTI, MARUDI, MULU, SUBIS, BELURU, TINJAR, TELANG USAN, LONG LAMA, LONG BEDIAN, NIAH DAN SUAI",
 	},
-	swk05: { negeri: "Sarawak", name: "BELAWAI, MATU, DARO, SARIKEI, JULAU, BINTANGOR DAN RAJANG" },
-	swk06: {
+	swk06: { negeri: "Sarawak", name: "SEBAUH, PANDAN, BINTULU DAN TATAU" },
+	swk07: { negeri: "Sarawak", name: "BUKIT MABONG, NANGA MERIT, KAPIT DAN SONG" },
+	swk08: {
 		negeri: "Sarawak",
-		name: "KABONG, LINGGA, SRI AMAN, ENGKELILI, BETONG, SPAOH, PUSA, SARATOK, ROBAN, DEBAK DAN LUBOK ANTU",
+		name: "BALINGIAN, MUKAH, OYA, DALAT, IGAN, SELANGAU, KANOWIT DAN SIBU",
 	},
-	swk07: { negeri: "Sarawak", name: "SAMARAHAN, SIMUNJAN, SERIAN, SEBUYAU DAN MELUDAM" },
-	swk08: { negeri: "Sarawak", name: "KUCHING, BAU, LUNDU DAN SEMATAN" },
-	swk09: { negeri: "Sarawak", name: "KAMPUNG PATARIKAN" },
+	swk09: {
+		negeri: "Sarawak",
+		name: "MATU, DARO, JULAU, BINTANGOR, PAKAN, MERADONG, SARIKEI, TANJUNG MANIS, BELAWAI DAN RAJANG",
+	},
+	swk10: {
+		negeri: "Sarawak",
+		name: "KABONG, ROBAN, SARATOK, NANGA BUDU, PUSA, DEBAK, SPAOH, BETONG, LUBOK ANTU, ENGKILILI, SRI AMAN, LINGGA DAN PANTU",
+	},
+	swk11: {
+		negeri: "Sarawak",
+		name: "MALUDAM, SEBUYAU, SIMUNJAN, GEDONG, TEBEDU, BALAI RINGIN, SERIAN, SADONG JAYA, ASAJAYA DAN SAMARAHAN",
+	},
+	swk12: { negeri: "Sarawak", name: "SIBURAN, PADAWAN, BAU, KUCHING, LUNDU DAN SEMATAN" },
 	wly01: { negeri: "Wilayah Persekutuan Kuala Lumpur", name: "KUALA LUMPUR DAN PUTRAJAYA" },
 	wly02: { negeri: "Wilayah Persekutuan Labuan", name: "LABUAN" },
 };
