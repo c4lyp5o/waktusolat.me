@@ -17,7 +17,11 @@ export default function DayRibbon({ times, now, variant = "tv", estimate = false
 		<section className={`ribbon ribbon-${variant}`} aria-label="Garis masa hari ini">
 			<div className="ribbon-track">
 				<div className="ribbon-bar" />
-				<span className="ribbon-now" style={{ left: `${pct}%` }}>
+				<span
+					className="ribbon-now"
+					data-edge={pct < 4 ? "start" : pct > 96 ? "end" : undefined}
+					style={{ left: `${pct}%` }}
+				>
 					<span className="ribbon-now-time">{formatTime(now).slice(0, 5)}</span>
 				</span>
 			</div>

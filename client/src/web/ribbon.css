@@ -150,6 +150,20 @@
 .ribbon-web .ribbon-hours li {
 	letter-spacing: 0;
 }
+/* On a phone this is the page's only clock, so it is set to be read. */
+@media (max-width: 767px) {
+	.ribbon-web .ribbon-now-time {
+		font-size: 17px;
+		letter-spacing: 0;
+	}
+	/* Around midnight the time leans inward, clear of the screen's edge. */
+	.ribbon-web .ribbon-now[data-edge="start"] .ribbon-now-time {
+		transform: translateX(-20%);
+	}
+	.ribbon-web .ribbon-now[data-edge="end"] .ribbon-now-time {
+		transform: translateX(-80%);
+	}
+}
 .ribbon-web .ribbon-marks {
 	height: 204px;
 	margin-top: 0.4em;

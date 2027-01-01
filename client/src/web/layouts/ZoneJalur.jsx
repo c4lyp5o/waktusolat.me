@@ -50,7 +50,8 @@ export default function ZoneJalur({ zone, changeZone, temaButton }) {
 						{today?.hijri && ` · ${today.hijri}`}
 					</p>
 				</div>
-				<ClockNow now={now} />
+				{/* On a phone the band, right below, already carries the time. */}
+				<ClockNow now={now} className="hidden md:block" />
 			</div>
 		</header>
 	);
