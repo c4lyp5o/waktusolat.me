@@ -1,7 +1,7 @@
 // zoneSearch.js — typing-first zone search for the landing page.
 //
 // Every word of the query must start a word of the zone's code, state or
-// area names ("gomb" -> SGR01, "kuala lumpur" -> WLY01). A few short forms
+// area names ("gomb" -> SGR02, "kuala lumpur" -> WLY01). A few short forms
 // people actually type are expanded first. Takes the zone table as data
 // (controllers/zones.js via the @zones alias) so it is testable as is.
 
@@ -12,6 +12,13 @@ const SHORT_FORMS = {
 	kb: "kota bharu",
 	pj: "petaling",
 	n9: "negeri sembilan",
+};
+
+// Places people search for that JAKIM's zone names leave out.
+const ALSO = {
+	sgr03: "shah alam petaling jaya subang jaya",
+	sgr05: "cyberjaya dengkil klia",
+	prk03: "gerik grik",
 };
 
 const normalize = (s) =>
@@ -28,7 +35,7 @@ export function buildZoneIndex(zones) {
 		code,
 		negeri,
 		name,
-		words: normalize(`${code} ${negeri} ${name}`).split(" "),
+		words: normalize(`${code} ${negeri} ${name} ${ALSO[code] ?? ""}`).split(" "),
 	}));
 }
 

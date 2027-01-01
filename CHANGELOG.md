@@ -4,6 +4,20 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.2.1] — 2027-01-02
+
+### Fixed
+- **Prayer times for the wrong area.** JAKIM has redrawn its zones, 69 instead of 57, and gave old codes to other places. The site kept the old names, so Sarawak saw times up to 12 minutes early, and parts of Selangor, Kelantan, Negeri Sembilan and Pahang were up to 4 minutes out. Names and codes now follow JAKIM.
+- The home page showed a returning visitor an older page than `/times/:zone` in every tema but Langit, without the Tema button. Both are the same page now.
+
+### Added
+- Twelve zones: `ktn02`, `ngs03`, `phg07`, `sgr04`–`sgr09` and `swk10`–`swk12`.
+
+### Changed
+- **For API users and TV links:** `sgr01`–`sgr03`, `swk01`–`swk09`, `ngs02` and `phg02` now mean JAKIM's current areas. Kuching, for example, was `swk08` and is now `swk12`; a TV opened with `/tv/swk08` needs a new link.
+- A visitor who had saved one of those zones is asked to choose again.
+- cpray 1.5.0, which knows the new zones.
+
 ## [2.2.0] — 2027-01-02
 
 The theme reset: one **tema** per mosque and per visitor, painting every surface — the website, the landscape TV and the tall panel. Spec: [`SPEC-tema-bundles.md`](SPEC-tema-bundles.md).
