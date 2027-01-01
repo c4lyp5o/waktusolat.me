@@ -61,9 +61,6 @@
 	grid-template-rows: repeat(7, minmax(0, 1fr));
 	min-height: 0;
 }
-.tv[data-layout="dail"] .tv-row:last-child {
-	border-bottom: 0;
-}
 .tv[data-layout="dail"] .tv-row {
 	display: grid;
 	grid-template-areas: "name jawi status time";
@@ -171,4 +168,7 @@
 	width: 9vh;
 	height: 9vh;
 	border-radius: 0.6vh;
+}
+.tv[data-layout="dail"] .tv-row:last-child {
+	border-bottom: 0;
 }

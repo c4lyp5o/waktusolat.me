@@ -83,6 +83,7 @@ One tema per visitor, chosen from the **Tema** button on the zone page (or `?tem
 - **Kad** — cards on a quiet page: one deep-green hero for the next prayer, six white cards for the rest.
 - **Mihrab** — a deep green page with one gold arch holding the answer.
 - **Poster** — a kraft sheet in two inks: black rules, one red, the azan time set as the poster's headline.
+
 Takwim is the almanak page (`/times/:zone` printed: masthead, one answer with its countdown, the seven times as dotted leaders, then the week or month); Langit, Jalur, Poster, Mihrab and Kad have their own (`shared/temas.js` → `webLayout` → `client/src/web/layouts`). Picking a tema swaps the page in place, no reload.
 
 A mosque's TV tema is chosen separately, in the [mosque editor](#-mosque-endpoints), from the temas that have a board:
