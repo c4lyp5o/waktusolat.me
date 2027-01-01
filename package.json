@@ -28,10 +28,8 @@
 	},
 	"homepage": "https://github.com/c4lyp5o/quran-api#readme",
 	"dependencies": {
-		"@apollo/server": "^5.5.4",
 		"@elysiajs/apollo": "^1.4.1",
 		"@elysiajs/cors": "^1.4.3",
-		"@elysiajs/static": "^1.4.12",
 		"cpray": "^1.4.0",
 		"deadslog": "^2.0.0",
 		"elysia": "^1.4.34",
