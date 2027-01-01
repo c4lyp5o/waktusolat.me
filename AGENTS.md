@@ -99,17 +99,16 @@ Run from the repo root with [Bun](https://bun.sh).
 - **A tema is one entry in `shared/temas.js`.** Adding a tema means adding its row there, plus its page in `client/src/web/layouts/index.js` for the site — and for the TV, its stylesheet in `client/src/tv/layouts/` and its screen wired into the `layout` dispatch in `client/src/tv/TvApp.jsx`. Never an id hardcoded in a page, a picker or the API.
 - **The database path comes from `DB_PATH`,** read when the database opens. Nothing may hardcode `./db/visitors.sqlite` except the fallback in `db/db.js`.
 - **The container runs as `bun` (uid 1000).** Directories it writes to must be owned by 1000:1000; the image creates `storage`, `data/times` and `db-data` so a named volume inherits the right owner.
-- **The live site is `waktusolat.me`.** Deploys come from `main`, never from a local build.
+- **The live site is `waktusolat.me`.** Deploys come from `master`, never from a local build.
 
-### Branches here (a deliberate deviation)
+### Branches here
 
-The shared block says `development` and `master`, with no `main`, `dev` or `staging`. This repo is older and keeps a three-rung ladder, because the site is public and a bad deploy is visible to everyone:
+The shared block's two branches, and each one runs a site:
 
-- `development` — integration. Every PR targets it.
-- `staging` — a staging image (`:staging`) for checking a release before it is live.
-- `main` — production. A push publishes `:latest` and redeploys.
+- `development` — integration. Every PR targets it. A push publishes `:development` and redeploys `staging.waktusolat.me`, where a release is checked before it is live.
+- `master` — production. A push publishes `:latest` and redeploys `waktusolat.me`.
 
-`main` here is what the shared block calls `master`; there is no `master` branch. Don't create one.
+Until 2027-01-02 production was `main`, with a `staging` branch between the two.
 
 ### Where plans live
 

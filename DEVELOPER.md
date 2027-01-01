@@ -45,29 +45,26 @@ The client has its own lockfile and is installed separately; `install-all` does 
 
 ## Linting
 
-[Biome](https://biomejs.dev) 2.5.12 is pinned as a dev dependency and is the only linter. `bun run lint` runs `biome ci .` — lint, formatting and import order over 209 files. `lab/` is excluded: it holds the design drafts the temas were ported from, not shipped code. Markdown is not checked.
+[Biome](https://biomejs.dev) 2.6.10 is pinned as a dev dependency and is the only linter. `bun run lint` runs `biome ci .` — lint, formatting and import order over 209 files. `lab/` is excluded: it holds the design drafts the temas were ported from, not shipped code. Markdown is not checked.
 
 ## Branches and releases
 
 | Branch | Role |
 | --- | --- |
-| `development` | Integration. Branch from it (`feat/…`, `fix/…`, `chore/…`) and open every PR against it. |
-| `staging` | A release candidate, published as `:staging` for checking before it is live. |
-| `main` | Production. A push publishes `:latest` and the site redeploys. There is no `master`. |
+| `development` | Integration. Branch from it (`feat/…`, `fix/…`, `chore/…`) and open every PR against it. A push publishes `:development` and `staging.waktusolat.me` redeploys. |
+| `master` | Production. A push publishes `:latest` and `waktusolat.me` redeploys. |
 
-The ez series uses `development` → `master`; this repo keeps a third rung because the site is public and a bad deploy is visible to everyone.
-
-To release: bump `package.json`, move `[Unreleased]` in `CHANGELOG.md` under `## [x.y.z] - YYYY-MM-DD`, merge `development` → `staging`, check the staging image, then merge `staging` → `main` and tag `vX.Y.Z`. The repo has no tags yet; the first release should add one so the image version and the changelog agree.
+To release: bump `package.json`, move `[Unreleased]` in `CHANGELOG.md` under `## [x.y.z] - YYYY-MM-DD`, check `staging.waktusolat.me`, then merge `development` → `master` and tag `vX.Y.Z`. The repo has no tags yet; the first release should add one so the image version and the changelog agree.
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org) (`fix(scope): …`) with a body that explains why. Anything a visitor would notice gets a `CHANGELOG.md` line.
 
 ## CI
 
-- `test.yml` — on every PR to `development`, `staging` or `main`: frozen-lockfile install (root and client), `bun run lint`, `bun run test`, client build. Then a second job builds the image, boots it, waits for healthy, asserts `id -u` is 1000 and that the app creates its database on a `1000:1000` bind mount.
-- `publish.yml` — on push to `development`, `staging`, `main` or a `vX.Y.Z` tag: runs `test.yml` first, then publishes `calypso666/waktusolat.me` — `development` gets `:development` and `:sha-<commit>` and does not deploy; `staging` gets `:staging` and `:sha-<commit>` and recreates the staging container; `main` gets `:latest`, `:<version>` and `:sha-<commit>` and recreates production; a tag must match `package.json`, publishes `:<version>` and writes a GitHub Release from the `CHANGELOG.md` section.
+- `test.yml` — on every PR to `development` or `master`: frozen-lockfile install (root and client), `bun run lint`, `bun run test`, client build. Then a second job builds the image, boots it, waits for healthy, asserts `id -u` is 1000 and that the app creates its database on a `1000:1000` bind mount.
+- `publish.yml` — on push to `development`, `master` or a `vX.Y.Z` tag: runs `test.yml` first, then publishes `calypso666/waktusolat.me` — `development` gets `:development` and `:sha-<commit>`, built in staging mode, and recreates the staging container; `master` gets `:latest`, `:<version>` and `:sha-<commit>` and recreates production; a tag must match `package.json`, publishes `:<version>` and writes a GitHub Release from the `CHANGELOG.md` section.
 - `codeql-analysis.yml` — the scheduled security scan.
 
-Staging has its own hostname (`staging.waktusolat.me`) and its own data (`~/own/waktusolat-staging/`), so a staging deploy touches only the staging container. Before 2026-11-26 both services claimed the same Traefik host rule and a staging deploy **stopped production**; that coupling is gone.
+Staging has its own hostname (`staging.waktusolat.me`) and its own data (`~/own/waktusolat-staging/`), so a staging deploy touches only the staging container.
 
 Bun is pinned at **1.4.5** in both `Dockerfile` stages and in `test.yml`. Keep them in step.
 

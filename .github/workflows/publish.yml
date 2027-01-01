@@ -1,9 +1,8 @@
-# ez standard publish workflow, adapted to this repo's three-rung ladder.
+# ez standard publish workflow, with a deploy step for the public site.
 #
-#   push development -> test, then :development and :sha-<commit> (no deploy)
-#   push staging     -> test, then :staging and :sha-<commit>, then recreate
-#                       the staging container on the server
-#   push main        -> test, then :latest, :<package.json version> and
+#   push development -> test, then :development and :sha-<commit>, then recreate
+#                       the staging.waktusolat.me container on the server
+#   push master      -> test, then :latest, :<package.json version> and
 #                       :sha-<commit>, then recreate the production container
 #   push tag vX.Y.Z  -> test, check the tag matches package.json, push
 #                       :<version> and create a GitHub Release from CHANGELOG.md
@@ -14,7 +13,7 @@ name: publish
 
 on:
   push:
-    branches: [development, staging, main]
+    branches: [development, master]
     tags: ["v*.*.*"]
   # A manual run from any other branch tests but never publishes.
   workflow_dispatch:
@@ -36,7 +35,7 @@ jobs:
   publish:
     name: Publish image
     needs: test
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/staging' || github.ref == 'refs/heads/development' || github.ref_type == 'tag'
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/development' || github.ref_type == 'tag'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -61,9 +60,9 @@ jobs:
         id: mode
         run: |
           set -euo pipefail
-          # The Dockerfile builds the client with --mode staging for a staging
-          # image (bun run build-staging) and production otherwise.
-          if [ "${{ github.ref }}" = "refs/heads/staging" ]; then
+          # :development is what staging.waktusolat.me runs: built with --mode
+          # staging, it carries a label and takes ?now= for previews.
+          if [ "${{ github.ref }}" = "refs/heads/development" ]; then
             echo "node_env=staging" >> "$GITHUB_OUTPUT"
           else
             echo "node_env=production" >> "$GITHUB_OUTPUT"
@@ -75,9 +74,8 @@ jobs:
         with:
           images: ${{ env.IMAGE }}
           tags: |
-            type=raw,value=${{ steps.v.outputs.version }},enable=${{ github.ref == 'refs/heads/main' || github.ref_type == 'tag' }}
-            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
-            type=raw,value=staging,enable=${{ github.ref == 'refs/heads/staging' }}
+            type=raw,value=${{ steps.v.outputs.version }},enable=${{ github.ref == 'refs/heads/master' || github.ref_type == 'tag' }}
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/master' }}
             type=raw,value=development,enable=${{ github.ref == 'refs/heads/development' }}
             type=sha,prefix=sha-,format=short,enable=${{ github.ref_type == 'branch' }}
 
@@ -120,13 +118,11 @@ jobs:
   deploy:
     name: Deploy
     needs: [test, publish]
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/staging'
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/development'
     runs-on: ubuntu-latest
     steps:
-      # Staging has its own hostname and its own data since 2026-11-26, so each
-      # branch only touches its own service. Before that both claimed
-      # Host(`waktusolat.me`), which is why a staging deploy used to stop
-      # production.
+      # Staging has its own hostname and its own data, so each branch only
+      # touches its own service.
       - name: 🚀 Recreate the container on the server
         uses: appleboy/ssh-action@v1.0.3
         with:
@@ -136,10 +132,10 @@ jobs:
           script: |
             set -euo pipefail
             cd ~/own
-            if [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            if [ "${{ github.ref }}" = "refs/heads/master" ]; then
               docker pull ${{ env.IMAGE }}:latest
               docker compose up -d --force-recreate waktusolat.me
             else
-              docker pull ${{ env.IMAGE }}:staging
+              docker pull ${{ env.IMAGE }}:development
               docker compose up -d --force-recreate waktusolat.me-staging
             fi

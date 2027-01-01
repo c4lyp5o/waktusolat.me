@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-Only the latest release (the `main` branch, deployed to waktusolat.me) receives security fixes.
+Only the latest release (the `master` branch, deployed to waktusolat.me) receives security fixes.
 
 | Version | Supported          |
 | ------- | ------------------ |
