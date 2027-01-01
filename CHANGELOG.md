@@ -4,36 +4,11 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
-### Changed
-- **The package updates already live in 2.1.1 and 2.1.2** are in this line too: react-router 8, vite 8, motion 15, graphql 17, deadslog 2, and minor updates for the rest.
-- Package updates for January 2027: elysia 1.4.34, graphql 17.2, react-router 8.5.5, motion 15.1, three 0.188, vite 8.4.6, Biome 2.6.12 and the fonts. `@elysiajs/static` is gone; nothing used it.
-- **Six temas on the website:** Langit, Takwim, Jalur, Poster, Mihrab and Kad. Malam, Dail, Kaca and Papan stay as TV boards; their site pages were one layout in other colours. A visitor who had chosen a removed one gets Langit.
-- **Jalur on the website is the TV board now**, not a white almanac page: green-black and amber, a thin wide countdown, and the whole day as one band with the prayers marked on it.
-- **A mosque can only choose a tema that has a board.** Poster, Mihrab and Kad drew Langit on a TV, so the editor no longer offers them and the API answers `400` for them. A mosque that had saved one shows Langit and can be saved again.
-- **Jalur is the default on phones.** A visitor who has never picked a tema gets Jalur on a phone and Langit on anything larger; a tema already picked, or one in the link, still wins.
-- **Every zone page shows the time now** ("Sekarang 17:30") beside the date, in Malaysia time and from the corrected clock. On a phone, Jalur shows it on the band instead. Before, only the sky's sun and a small line in two footers hinted at it.
-- **Kaca's photograph changes every 10 seconds** on the TV: 15 mosques, one from each state and federal territory. A TV that goes offline keeps the photos it has already shown.
-- **The Tema and Tukar zon buttons sit top right on every page**, clear of the date and the rule, and are at least 40 px tall.
-- Poster, Mihrab and Kad end with the week and month table like the other pages, and their smallest text is 12 px (it was 8.5 to 10.5 px).
-- **One client-IP rule across the ez apps.** `TRUSTED_PROXIES` (default `private`, the same peers as before) names the proxies whose `X-Forwarded-For` is read; set addresses or CIDR blocks to trust only your proxy, or `none` to turn it off. The client is the rightmost hop that is not a trusted proxy, so a chain of proxies now resolves to the real client instead of the nearest proxy. A malformed value stops the start, and the effective value is logged at startup. Link-local `fe80::` peers are no longer trusted.
-
-### Removed
-- Temas Siang and Editorial.
-
-### Fixed
-- Jalur board: the coming prayers' times were dark ink on black and could not be read. They use the board's ink now, with the next one in amber.
-- Dail and Kaca boards: the seven rows were taller than their space and ran over the header, the date and the banner. They now share the room there is, with the jawi beside the name.
-- Kaca board: the photograph stopped short of the screen's edges.
-- Papan board: the Imsak and Syuruk labels were printed at twice the size of the others.
-- Kad: the card said "Azan · Iqamah" beside the azan time; the site has no iqamah. Its buttons ran off narrow phones.
-- The Takwim card in the site's menu showed the TV's black, not the page's cream.
-
-## [2.2.0] — 2026-11-23
+## [2.2.0] — 2027-01-02
 
 The theme reset: one **tema** per mosque and per visitor, painting every surface — the website, the landscape TV and the tall panel. Spec: [`SPEC-tema-bundles.md`](SPEC-tema-bundles.md).
 
 ### Added
-
 - **A tema registry** (`shared/temas.js`) imported by the client and the server: ids, names, modes, picker swatches and one layout name per surface. The API, the pre-paint script and both pickers read it, so they cannot drift.
 - **Tema: Malam** — near-black with warm amber (draft 02/TV 02): the seven times as a quiet column beside the countdown on the TV, and a dotted rail on the web page. Its own TV layout, `malam`.
 - **Fix: past rows were never dimmed.** `rowStates` emits `passed`, not `past`, and every layout written in this redesign keyed off `[data-state="past"]` — a selector that never matched. The almanak page had carried the same dead selector since before this work. All 13 stylesheets that read a schedule row now use `passed`; verified by reading the computed colour of a passed row against an upcoming one on Siang, Poster, Mihrab, Kad, Takwim, Editorial and four TV boards.
@@ -58,24 +33,38 @@ The theme reset: one **tema** per mosque and per visitor, painting every surface
 - **Offline tema caching**: the TV's service worker (`tv-sw.js`, cache version 2) now takes the files the screen actually uses — the tema's CSS chunk and its font files — at boot and again whenever a poll switches tema. A Papan mosque boots green offline, not on Langit's white.
 
 ### Changed
-
+- **The package updates already live in 2.1.1 and 2.1.2** are in this line too: react-router 8, vite 8, motion 15, graphql 17, deadslog 2, and minor updates for the rest.
+- Package updates for January 2027: elysia 1.4.34, graphql 17.2, react-router 8.5.5, motion 15.1, three 0.188, vite 8.4.6, Biome 2.6.12 and the fonts. `@elysiajs/static` is gone; nothing used it.
+- **Six temas on the website:** Langit, Takwim, Jalur, Poster, Mihrab and Kad. Malam, Dail, Kaca and Papan stay as TV boards; their site pages were one layout in other colours. A visitor who had chosen a removed one gets Langit.
+- **Jalur on the website is the TV board now**, not a white almanac page: green-black and amber, a thin wide countdown, and the whole day as one band with the prayers marked on it.
+- **A mosque can only choose a tema that has a board.** Poster, Mihrab and Kad drew Langit on a TV, so the editor no longer offers them and the API answers `400` for them. A mosque that had saved one shows Langit and can be saved again.
+- **Jalur is the default on phones.** A visitor who has never picked a tema gets Jalur on a phone and Langit on anything larger; a tema already picked, or one in the link, still wins.
+- **Every zone page shows the time now** ("Sekarang 17:30") beside the date, in Malaysia time and from the corrected clock. On a phone, Jalur shows it on the band instead. Before, only the sky's sun and a small line in two footers hinted at it.
+- **Kaca's photograph changes every 10 seconds** on the TV: 15 mosques, one from each state and federal territory. A TV that goes offline keeps the photos it has already shown.
+- **The Tema and Tukar zon buttons sit top right on every page**, clear of the date and the rule, and are at least 40 px tall.
+- Poster, Mihrab and Kad end with the week and month table like the other pages, and their smallest text is 12 px (it was 8.5 to 10.5 px).
+- **One client-IP rule across the ez apps.** `TRUSTED_PROXIES` (default `private`, the same peers as before) names the proxies whose `X-Forwarded-For` is read; set addresses or CIDR blocks to trust only your proxy, or `none` to turn it off. The client is the rightmost hop that is not a trusted proxy, so a chain of proxies now resolves to the real client instead of the nearest proxy. A malformed value stops the start, and the effective value is logged at startup. Link-local `fe80::` peers are no longer trusted.
 - **No theme toggle.** A tema is either `auto` (Langit follows the system light/dark setting) or `fixed` (one light, the system setting ignored). The choice is a mode, not a switch; nothing is stored for `fixed` temas.
 - **The sky belongs to Langit.** The navbar band, the sheet and the landing page paint sky only for Langit; a printed tema starts at its own ground.
 - `TemaPicker` reads the registry instead of a hard-coded list.
 
 ### Removed
-
+- Temas Siang and Editorial.
 - **Songket** — it had no live mosque (the two registered rows were test data). Its CSS, font chunk and references are gone.
 - `ThemeToggle` and `lib/theme.js`, with the `waktu:theme` storage key.
 
 ### Fixed
-
+- Jalur board: the coming prayers' times were dark ink on black and could not be read. They use the board's ink now, with the next one in amber.
+- Dail and Kaca boards: the seven rows were taller than their space and ran over the header, the date and the banner. They now share the room there is, with the jawi beside the name.
+- Kaca board: the photograph stopped short of the screen's edges.
+- Papan board: the Imsak and Syuruk labels were printed at twice the size of the others.
+- Kad: the card said "Azan · Iqamah" beside the azan time; the site has no iqamah. Its buttons ran off narrow phones.
+- The Takwim card in the site's menu showed the TV's black, not the page's cream.
 - The site's tema swap fired a non-bubbling event, so the page never changed layout (only its palette).
 - The navbar and the sheet painted sky for every tema, and the landing page ignored the tema for a remembered zone.
 - The mosque name and zone line were ellipsised on the TV; both wrap now, in the landscape and the portrait layouts.
 
 ### Verified at release
-
 `bun test` 259 tests / 0 failures · contrast 444 token pairs, 0 under 4.5:1 · three temas × two surfaces at 1920×1080 and 1080×1920, in the countdown, iqamah and solat states, with no element outside the frame · an editor change reached the TV in 57.1 s with no reload · offline boot of a Papan screen with the network off.
 
 ## [2.1.0] — before 2026-11-23
