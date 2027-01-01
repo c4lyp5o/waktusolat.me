@@ -1,6 +1,6 @@
 /* kaca.css — the Kaca tema on the TV (draft TV 04): a photograph behind glass.
    Near-white ink, gold accents, a heavy veil so text never fights the picture.
-   The photograph itself is set as --kaca-photo by kaca.js (a hashed asset). */
+   The photographs come from KacaPhoto.jsx (hashed assets). */
 @import "@fontsource-variable/reem-kufi/wght.css";
 @import "@fontsource-variable/newsreader/wght.css";
 

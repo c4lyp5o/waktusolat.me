@@ -28,6 +28,19 @@
 	height: calc(100% + 2 * var(--bleed-y));
 	object-fit: cover;
 	object-position: 50% 45%;
+	animation: kaca-photo-in 1.5s ease-out;
+}
+
+@keyframes kaca-photo-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tv[data-layout="kaca"] .tv-photo {
+		animation: none;
+	}
 }
 
 /* Two layers, as in the draft: the left side darker for the answer, and a
