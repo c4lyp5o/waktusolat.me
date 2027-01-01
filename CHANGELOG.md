@@ -5,7 +5,25 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 ## [Unreleased]
 
 ### Changed
+- **Six temas on the website:** Langit, Takwim, Jalur, Poster, Mihrab and Kad. Malam, Dail, Kaca and Papan stay as TV boards; their site pages were one layout in other colours. A visitor who had chosen a removed one gets Langit.
+- **Jalur on the website is the TV board now**, not a white almanac page: green-black and amber, a thin wide countdown, and the whole day as one band with the prayers marked on it.
+- **A mosque can only choose a tema that has a board.** Poster, Mihrab and Kad drew Langit on a TV, so the editor no longer offers them and the API answers `400` for them. A mosque that had saved one shows Langit and can be saved again.
+- **Jalur is the default on phones.** A visitor who has never picked a tema gets Jalur on a phone and Langit on anything larger; a tema already picked, or one in the link, still wins.
+- **Every zone page shows the time now** ("Sekarang 17:30") beside the date, in Malaysia time and from the corrected clock. On a phone, Jalur shows it on the band instead. Before, only the sky's sun and a small line in two footers hinted at it.
+- **The Tema and Tukar zon buttons sit top right on every page**, clear of the date and the rule, and are at least 40 px tall.
+- Poster, Mihrab and Kad end with the week and month table like the other pages, and their smallest text is 12 px (it was 8.5 to 10.5 px).
 - **One client-IP rule across the ez apps.** `TRUSTED_PROXIES` (default `private`, the same peers as before) names the proxies whose `X-Forwarded-For` is read; set addresses or CIDR blocks to trust only your proxy, or `none` to turn it off. The client is the rightmost hop that is not a trusted proxy, so a chain of proxies now resolves to the real client instead of the nearest proxy. A malformed value stops the start, and the effective value is logged at startup. Link-local `fe80::` peers are no longer trusted.
+
+### Removed
+- Temas Siang and Editorial.
+
+### Fixed
+- Jalur board: the coming prayers' times were dark ink on black and could not be read. They use the board's ink now, with the next one in amber.
+- Dail and Kaca boards: the seven rows were taller than their space and ran over the header, the date and the banner. They now share the room there is, with the jawi beside the name.
+- Kaca board: the photograph stopped short of the screen's edges.
+- Papan board: the Imsak and Syuruk labels were printed at twice the size of the others.
+- Kad: the card said "Azan · Iqamah" beside the azan time; the site has no iqamah. Its buttons ran off narrow phones.
+- The Takwim card in the site's menu showed the TV's black, not the page's cream.
 
 ## [2.2.0] — 2026-11-23
 

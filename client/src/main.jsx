@@ -8,17 +8,11 @@ import { ErrorBoundary } from "./components/ErrorBoundary";
 import "@fontsource-variable/bricolage-grotesque/opsz.css";
 import "@fontsource-variable/noto-naskh-arabic/wght.css";
 // Every site tema's palette (S5b). Small files: each is tokens plus one or two
-// type rules, so all three can travel with the app and `?tema=` never flashes.
+// type rules, so they all travel with the app and `?tema=` never flashes.
 import "./web/themes/langit.css";
 import "./web/themes/takwim.css";
-import "./web/themes/papan.css";
-import "./web/themes/malam.css";
 import "./web/themes/jalur.css";
-import "./web/themes/dail.css";
-import "./web/themes/kaca.js";
-import "./web/themes/siang.css";
 import "./web/themes/poster.css";
-import "./web/themes/editorial.css";
 import "./web/themes/mihrab.css";
 import "./web/themes/kad.css";
 import "./web/almanak.css";

@@ -28,12 +28,12 @@ html[data-tema="poster"] .poster {
 /* ---- masthead: two rules, heavy then hair ------------------------------ */
 html[data-tema="poster"] .poster-mast {
 	display: flex;
-	align-items: baseline;
+	align-items: center;
 	justify-content: space-between;
 	gap: 1rem;
-	font-size: 10px;
+	font-size: 12px;
 	font-weight: 500;
-	letter-spacing: 0.2em;
+	letter-spacing: 0.1em;
 	text-transform: uppercase;
 	color: var(--ink);
 }
@@ -44,7 +44,7 @@ html[data-tema="poster"] .poster-mast b {
 
 html[data-tema="poster"] .poster-rule {
 	height: 4px;
-	margin-top: 8px;
+	margin-top: 4px;
 	background: var(--ink);
 }
 
@@ -57,9 +57,8 @@ html[data-tema="poster"] .poster-rule-thin {
    buttons, but a reader still needs the way out. */
 html[data-tema="poster"] .poster-actions {
 	display: flex;
-	justify-content: flex-end;
+	flex: none;
 	gap: 10px;
-	margin-top: 2px;
 }
 
 html[data-tema="poster"] .poster-actions > button,
@@ -71,9 +70,9 @@ html[data-tema="poster"] .poster-actions > a {
 	border: 0;
 	border-radius: 0;
 	background: none;
-	font-size: 10px;
+	font-size: 12px;
 	font-weight: 600;
-	letter-spacing: 0.16em;
+	letter-spacing: 0.08em;
 	text-transform: uppercase;
 	color: var(--ink);
 	text-decoration: underline;
@@ -96,9 +95,9 @@ html[data-tema="poster"] .poster-kicker {
 	display: flex;
 	align-items: center;
 	gap: 8px;
-	font-size: 10px;
+	font-size: 12px;
 	font-weight: 600;
-	letter-spacing: 0.18em;
+	letter-spacing: 0.1em;
 	text-transform: uppercase;
 	color: var(--accent);
 }
@@ -153,12 +152,12 @@ html[data-tema="poster"] .poster-sub {
 	margin-top: 22px;
 	padding-top: 11px;
 	border-top: 1px solid var(--ink);
-	font-size: 12px;
+	font-size: 14px;
 	color: var(--ink);
 }
 
 html[data-tema="poster"] .poster-cd {
-	font-size: 14px;
+	font-size: 16px;
 	font-weight: 600;
 	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
@@ -210,7 +209,7 @@ html[data-tema="poster"] .poster-list li[data-state="passed"] .poster-t {
 
 html[data-tema="poster"] .poster-list li[data-advisory] .poster-n,
 html[data-tema="poster"] .poster-list li[data-advisory] .poster-t {
-	font-size: 12px;
+	font-size: 14px;
 	font-weight: 400;
 	color: var(--muted);
 }
@@ -243,7 +242,7 @@ html[data-tema="poster"] .poster-fill {
 	margin-top: 14px;
 	padding-top: 14px;
 	border-bottom: 0;
-	font-size: 9.5px;
+	font-size: 12px;
 	font-weight: 500;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
@@ -258,9 +257,9 @@ html[data-tema="poster"] .poster-foot {
 	margin-top: 26px;
 	padding-top: 8px;
 	border-top: 4px solid var(--ink);
-	font-size: 9.5px;
+	font-size: 12px;
 	font-weight: 500;
-	letter-spacing: 0.14em;
+	letter-spacing: 0.08em;
 	text-transform: uppercase;
 	color: var(--muted);
 }

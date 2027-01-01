@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react-swc";
 import { defineConfig, searchForWorkspaceRoot } from "vite";
-import { TEMAS, WEB_TEMAS } from "../shared/temas.js";
+import { PHONE_QUERY, PHONE_TEMA, TEMAS, WEB_TEMAS } from "../shared/temas.js";
 
 // One zone list for the whole project: the server's registry.
 const zonesFile = fileURLToPath(new URL("../controllers/zones.js", import.meta.url));
@@ -17,7 +17,7 @@ const temaIds = () => ({
 			"<!--tema-ids-->",
 			// id and mode: a `fixed` tema ignores the system dark setting, and the
 			// browser must know that before the first paint.
-			`<script>window.__TEMAS__=${JSON.stringify(TEMAS.map(({ id, mode }) => ({ id, mode })))};window.__WEB_TEMAS__=${JSON.stringify(WEB_TEMAS)}</script>`,
+			`<script>window.__TEMAS__=${JSON.stringify(TEMAS.map(({ id, mode }) => ({ id, mode })))};window.__WEB_TEMAS__=${JSON.stringify(WEB_TEMAS)};window.__PHONE__=${JSON.stringify({ tema: PHONE_TEMA, query: PHONE_QUERY })}</script>`,
 		),
 });
 

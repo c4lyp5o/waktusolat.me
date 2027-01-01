@@ -9,6 +9,7 @@ import { api, tvPath } from "../lib/mosqueApi.js";
 import { forgetMosque, fragmentToken, rememberMosque, tokenFor } from "../lib/mosqueKeys.js";
 import { atText, dateText, nextDate, whenText } from "../lib/programmeText.js";
 import { safeStorage } from "../lib/storage.js";
+import { DEFAULTS, TEMAS } from "../lib/waktu/config.js";
 import { areaName } from "../lib/waktu/format.js";
 import { mytIsoDate } from "../lib/waktu/mytime.js";
 import { PRAYERS } from "../lib/waktu/names.js";
@@ -18,6 +19,10 @@ import ProgrammeSheet from "../mosque/ProgrammeSheet.jsx";
 import TemaPicker from "../mosque/TemaPicker.jsx";
 import { BTN, BTN_DANGER, BTN_SOFT, ERROR, FIELD, LABEL } from "../mosque/ui.js";
 import WeekPreview from "../mosque/WeekPreview.jsx";
+
+// A mosque can still hold a tema whose board is gone: it shows Langit, and the
+// next save stores that instead of being refused.
+const boardTema = (id) => (TEMAS.includes(id) ? id : DEFAULTS.tema);
 
 const TABS = [
 	["program", "Program"],
@@ -355,7 +360,7 @@ function Settings({ mosque, token, onSaved }) {
 		const r = await api(`/mosques/${mosque.id}`, {
 			method: "PATCH",
 			token,
-			json: { name, zone, iqamah, jumaat, solat, tema: tema ?? "langit" },
+			json: { name, zone, iqamah, jumaat, solat, tema: boardTema(tema) },
 		});
 		setBusy(false);
 		setResult(r);
@@ -441,7 +446,7 @@ function Settings({ mosque, token, onSaved }) {
 						/>
 					</div>
 				</fieldset>
-				<TemaPicker value={form.tema ?? "langit"} onChange={(tema) => setForm({ ...form, tema })} />
+				<TemaPicker value={boardTema(form.tema)} onChange={(tema) => setForm({ ...form, tema })} />
 				<div className="flex flex-wrap items-center gap-4">
 					<button type="submit" disabled={busy} className={BTN}>
 						{busy ? "Menyimpan…" : "Simpan tetapan"}

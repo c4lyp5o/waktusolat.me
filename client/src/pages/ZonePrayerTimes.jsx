@@ -17,7 +17,7 @@ import { webPageFor } from "../web/layouts/index.js";
 export const changeZoneLink = (
 	<Link
 		to="/?pilih"
-		className="shrink-0 rounded-full bg-raised px-3 py-1.5 text-sm font-semibold text-ink hover:bg-line md:px-4 md:py-2 md:text-[15px]"
+		className="inline-flex min-h-10 shrink-0 items-center rounded-full bg-raised px-3.5 py-1.5 text-sm font-semibold text-ink hover:bg-line md:px-4 md:py-2 md:text-[15px]"
 	>
 		Tukar zon
 	</Link>
@@ -39,7 +39,7 @@ export default function ZonePrayerTimes() {
 
 	const menu = <TemaMenu />;
 
-	// The tema names its page (sky, almanak, siang…); the pool owns the mapping.
+	// The tema names its page (sky, almanak, poster…); the pool owns the mapping.
 	const Page = webPageFor(webLayoutOf(tema));
 	return <Page zone={zone} tema={tema} changeZone={changeZoneLink} temaButton={menu} />;
 }

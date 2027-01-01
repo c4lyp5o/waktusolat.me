@@ -7,7 +7,7 @@ import { TEMAS } from "../../../shared/temas.js";
 import { currentTema, saveTema, TEMA_EVENT } from "../lib/tema.js";
 
 function Swatch({ tema }) {
-	const { ground, ink, accent } = tema.swatch;
+	const { ground, ink, accent } = tema.webSwatch ?? tema.swatch;
 	return (
 		<span
 			className="flex h-14 w-full flex-col justify-between overflow-hidden rounded-lg p-2"
@@ -48,7 +48,7 @@ export default function TemaMenu() {
 			<button
 				type="button"
 				onClick={() => ref.current?.showModal()}
-				className="shrink-0 rounded-full bg-raised px-3 py-1.5 text-sm font-semibold text-ink hover:bg-line md:px-4 md:py-2 md:text-[15px]"
+				className="inline-flex min-h-10 shrink-0 items-center rounded-full bg-raised px-3.5 py-1.5 text-sm font-semibold text-ink hover:bg-line md:px-4 md:py-2 md:text-[15px]"
 			>
 				Tema
 			</button>
@@ -76,7 +76,7 @@ export default function TemaMenu() {
 							Tutup
 						</button>
 					</div>
-					<div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+					<div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
 						{options.map((tema) => {
 							const on = picked === tema.id;
 							return (
@@ -91,7 +91,9 @@ export default function TemaMenu() {
 								>
 									<Swatch tema={tema} />
 									<span className="mt-2 block px-1 text-[15px] font-semibold">{tema.name}</span>
-									<span className="block px-1 pb-1 text-[14px] text-muted">{tema.note}</span>
+									<span className="block px-1 pb-1 text-[14px] text-muted">
+										{tema.webNote ?? tema.note}
+									</span>
 								</button>
 							);
 						})}

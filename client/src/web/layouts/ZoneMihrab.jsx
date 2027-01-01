@@ -3,8 +3,11 @@
 // the prayer, the countdown and the azan; a ruled label divides it from the
 // day, which is listed in Newsreader with its jawi beside each name.
 import { Link } from "react-router";
+import TimesTable from "../../components/TimesTable.jsx";
 import { formatCountdown, formatDate, formatTime } from "../../lib/waktu/format.js";
+import { mytIsoDate } from "../../lib/waktu/mytime.js";
 import { ADVISORY, ORDER, prayerJawi, prayerLabel } from "../../lib/waktu/names.js";
+import ClockNow from "../ClockNow.jsx";
 import { useZoneSchedule } from "../useZoneSchedule.js";
 
 export default function ZoneMihrab({ zone, changeZone, temaButton }) {
@@ -25,18 +28,15 @@ export default function ZoneMihrab({ zone, changeZone, temaButton }) {
 	}
 
 	const head = (
-		<>
-			<header className="mihrab-head">
-				<span>
-					<b>{zone.toUpperCase()}</b> · {info.negeri}
-				</span>
-				<span>{info.name.split(",")[0]}</span>
-			</header>
+		<header className="mihrab-head">
+			<span>
+				<b>{zone.toUpperCase()}</b> · {info.negeri}
+			</span>
 			<div className="mihrab-actions">
 				{temaButton}
 				{changeZone}
 			</div>
-		</>
+		</header>
 	);
 
 	if (!today) {
@@ -60,6 +60,7 @@ export default function ZoneMihrab({ zone, changeZone, temaButton }) {
 				{formatDate(now)}
 				{today.hijri && ` · ${today.hijri}`}
 			</p>
+			<ClockNow now={now} inline className="mihrab-clock mt-1 justify-center" />
 
 			<section className="mihrab-arch" aria-label={`${shown.label} dalam`}>
 				<span className="mihrab-jawi" lang="ar" dir="rtl">
@@ -103,9 +104,9 @@ export default function ZoneMihrab({ zone, changeZone, temaButton }) {
 				))}
 			</ol>
 
-			<footer className="mihrab-foot">
-				JAKIM · Waktu Malaysia · {formatTime(now).slice(0, 5)}
-			</footer>
+			<TimesTable zone={zone} todayIso={mytIsoDate(now)} className="mt-12" />
+
+			<footer className="mihrab-foot">JAKIM · Waktu Malaysia</footer>
 		</main>
 	);
 }

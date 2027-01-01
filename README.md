@@ -77,23 +77,26 @@ waktusolat.me works behind any reverse proxy (Traefik, Caddy, nginx, a cloud loa
 
 One tema per visitor, chosen from the **Tema** button on the zone page (or `?tema=<id>`) and remembered in `localStorage`:
 
-- **Langit** (default) — the page takes the colour of the sky over the zone; the only tema with the sky and the sun arc. Follows the system light/dark setting.
+- **Langit** (default on tablets and desktops) — the page takes the colour of the sky over the zone; the only tema with the sky and the sun arc. Follows the system light/dark setting.
 - **Takwim** — the printed almanac: cream paper, black ink, one red. Fixed colours.
-- **Malam** — near-black with warm amber, the seven times as a quiet rail of dots. Fixed colours.
-- **Dail** — white paper, black ink, one blue: the day as a ring, the seven times printed beside it. Fixed colours.
+- **Jalur** (default on phones) — the whole day as one band, night through dawn and dusk to night, with the prayers marked on it: green-black, one amber, a thin wide countdown. Fixed colours.
 - **Kad** — cards on a quiet page: one deep-green hero for the next prayer, six white cards for the rest.
 - **Mihrab** — a deep green page with one gold arch holding the answer.
-- **Editorial** — a magazine spread: one warm paper page and one dark panel, Newsreader for the moment, a week strip of Maghrib times.
 - **Poster** — a kraft sheet in two inks: black rules, one red, the azan time set as the poster's headline.
-- **Siang** — the daylit page: cream paper, one teal, the day in words ("Maghrib · azan 19:00", "2j 08m") over its own band.
-- **Senyap** — the quietest board: no rules, no boxes, no glow, one number (TV only).
-- **Sorotan** — a black room, one warm spotlight on an enormous countdown, the times along the floor (TV only).
-- **Program** — the day's grid plus the week's programmes beside it; the board a masjid actually needs (TV only for now).
-- **Kaca** — a photograph behind glass: the zone page sits on a veiled photo, cream ink and gold. Fixed colours.
-- **Jalur** — the day as one band: paper-white page with the whole day drawn as a gradient ribbon and the prayers marked on it; the TV board is the same band in green-black and amber. Fixed colours.
-- **Papan** — the mosque board: deep green and gold, Reem Kufi. Fixed colours.
+Takwim is the almanak page (`/times/:zone` printed: masthead, one answer with its countdown, the seven times as dotted leaders, then the week or month); Langit, Jalur, Poster, Mihrab and Kad have their own (`shared/temas.js` → `webLayout` → `client/src/web/layouts`). Picking a tema swaps the page in place, no reload.
 
-Takwim, Malam, Jalur, Dail, Kaca and Papan share the almanak page; Siang, Poster, Editorial, Mihrab and Kad have their own (web layout registry: `shared/temas.js` → `webLayout` → `client/src/web/layouts`) (`/times/:zone` printed: masthead, one answer with its countdown, the seven times as dotted leaders, then the week or month); picking a tema swaps the page in place, no reload. A mosque's TV tema is chosen separately in the [mosque editor](#-mosque-endpoints), and each tema names its own TV layout (the TV landscape board or the tall-panel layout) — see `shared/temas.js` for the registry: one button, one palette, one layout per surface.
+A mosque's TV tema is chosen separately, in the [mosque editor](#-mosque-endpoints), from the temas that have a board:
+
+- **Langit**, **Takwim** and **Jalur** — the same three looks, drawn for a hall (Takwim's board is its night side: dark with one red).
+- **Malam** — near-black with warm amber, the seven times as a quiet column beside the countdown.
+- **Dail** — white, one blue: the day as a ring, the seven times printed beside it.
+- **Kaca** — a photograph behind glass, cream ink and gold.
+- **Papan** — the mosque board: deep green and gold, Reem Kufi.
+- **Program** — the day's grid plus the week's programmes beside it.
+- **Sorotan** — a black room, one warm spotlight on an enormous countdown, the times along the floor.
+- **Senyap** — the quietest board: no rules, no boxes, no glow, one number.
+
+The registry, `shared/temas.js`, says which exist where: `web: false` has no site page, `tv: null` has no board.
 
 ## 📺 Paparan TV (mosque TV display)
 
@@ -112,7 +115,7 @@ A full-screen prayer-time display for a mosque or surau TV, free to use. Two way
 | `iqamah` | Minutes from azan to iqamah, five numbers in the order Subuh, Zohor, Asar, Maghrib, Isyak | `10,10,10,10,10` |
 | `jumaat` | Minutes from the Zohor azan to iqamah on Fridays | `30` |
 | `solat` | Minutes the "solat in progress" screen stays up after iqamah | `10` |
-| `tema` | Tema: `langit` (the screen takes the colour of the sky over the zone, arc and all), `takwim` (dark, one red, like a printed almanac) or `papan` (green and gold, seven columns, one big number — the board) | `langit` |
+| `tema` | The board: `langit` (the screen takes the colour of the sky over the zone, arc and all), `takwim`, `malam`, `jalur`, `dail`, `kaca`, `program`, `sorotan`, `senyap` or `papan` ([what each looks like](#-tema-the-sites-look)) | `langit` |
 
 What it does: a large countdown to the next azan, then to iqamah, a dim screen during solat, all seven times with the next one lit, and a day track with the sun. Verses and hadith rotate along the bottom. It runs on the server-corrected time (a wrong TV clock or timezone does not matter), keeps the screen awake where the browser allows, shifts a few pixels over time against burn-in, and reloads itself once a day at 03:00 (only when the server answers). After one online load it also boots with the network off: prayer times are cached in the browser and a small service worker (`/tv-sw.js`, scope `/tv/` only) keeps the app files. Both orientations: a landscape TV gets the screen with the day track, a tall panel gets a portrait layout with the countdown, the seven times and the banner stacked.
 
@@ -149,7 +152,7 @@ Unknown zone or period → `400`. A zone with no data yet (e.g. right after a fr
 
 A mosque's TV settings, saved under a random id (no accounts; see `SPEC-mosque-registry.md`).
 
-POST /mosques : register a mosque. Body `{ "name", "zone", "iqamah"?, "jumaat"?, "solat"?, "tema"? }` (iqamah: all five prayers, 0-60 min each; jumaat 0-90; solat 1-60; tema `langit` (default), `takwim` or `papan`). Returns the settings, the TV path `/m/(id)`, and an edit token **shown only once**. Limited to 5 per IP per hour and 500 per day in total\
+POST /mosques : register a mosque. Body `{ "name", "zone", "iqamah"?, "jumaat"?, "solat"?, "tema"? }` (iqamah: all five prayers, 0-60 min each; jumaat 0-90; solat 1-60; tema `langit` (default), `takwim`, `malam`, `jalur`, `dail`, `kaca`, `program`, `sorotan`, `senyap` or `papan`). Returns the settings, the TV path `/m/(id)`, and an edit token **shown only once**. Limited to 5 per IP per hour and 500 per day in total\
 GET /mosques/(id) : public settings (never the token). Sends an `ETag`; `If-None-Match` gets a `304`\
 PATCH /mosques/(id) : change any of the fields above. Needs `Authorization: Bearer (token)`\
 POST /mosques/(id)/token : replace a leaked token; the old one stops working. Needs the current token\

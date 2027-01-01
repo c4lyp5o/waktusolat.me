@@ -3,8 +3,11 @@
 // countdown, then every other prayer as a white card with its name, jawi, time
 // and state. The hero is one of the seven — never repeated in the grid.
 import { Link } from "react-router";
+import TimesTable from "../../components/TimesTable.jsx";
 import { formatDate, formatTime } from "../../lib/waktu/format.js";
+import { mytIsoDate } from "../../lib/waktu/mytime.js";
 import { ORDER, prayerJawi, prayerLabel } from "../../lib/waktu/names.js";
+import ClockNow from "../ClockNow.jsx";
 import { useZoneSchedule } from "../useZoneSchedule.js";
 
 // "2:08 jam" while there is an hour to go, "48 minit" inside the last hour:
@@ -50,10 +53,13 @@ export default function ZoneKad({ zone, changeZone, temaButton }) {
 					{changeZone}
 				</div>
 			</header>
-			<p className="kad-date">
-				{formatDate(now)}
-				{today?.hijri && ` · ${today.hijri}`}
-			</p>
+			<div className="mt-4 flex items-end justify-between gap-4">
+				<p className="kad-date">
+					{formatDate(now)}
+					{today?.hijri && ` · ${today.hijri}`}
+				</p>
+				<ClockNow now={now} />
+			</div>
 		</>
 	);
 
@@ -93,10 +99,8 @@ export default function ZoneKad({ zone, changeZone, temaButton }) {
 					</p>
 				</div>
 				<div className="kad-foot">
-					<span>
-						Azan {shown.estimate ? "~" : ""}· Iqamah {shown.estimate ? "~" : ""}
-						{formatTime(shown.iqamah)}
-					</span>
+					{/* The site never shows an iqamah: that is the mosque's own setting. */}
+					<span>Azan</span>
 					<b>
 						{shown.estimate ? "~" : ""}
 						{formatTime(shown.azan)}
@@ -125,6 +129,8 @@ export default function ZoneKad({ zone, changeZone, temaButton }) {
 					</article>
 				))}
 			</div>
+
+			<TimesTable zone={zone} todayIso={mytIsoDate(now)} className="mt-10" />
 		</main>
 	);
 }

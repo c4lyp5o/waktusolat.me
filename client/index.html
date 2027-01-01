@@ -8,7 +8,8 @@
     <title>Waktu Solat Malaysia</title>
     <!-- Palette before first paint (no flash). The ids are injected from
          shared/temas.js by vite (see vite.config.js); the rule is the same as
-         src/lib/tema.js: URL, then remembered, then the first. No toggle: the
+         src/lib/tema.js: URL, then remembered, then the first (on
+         a phone, the phone's own default). No toggle: the
          mode is the system setting. -->
     <!--tema-ids-->
     <script>
@@ -24,7 +25,9 @@
             picked = localStorage.getItem("waktu:tema");
           } catch {}
         }
-        if (!ids.includes(picked)) picked = ids[0];
+        const phone = window.__PHONE__;
+        if (!ids.includes(picked))
+          picked = phone && window.matchMedia?.(phone.query).matches ? phone.tema : ids[0];
         const tema = list.find((t) => t.id === picked);
         const root = document.documentElement;
         root.dataset.tema = picked;

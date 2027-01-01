@@ -1,6 +1,6 @@
 // useZoneSchedule.js — the one place a site page asks for a zone's day.
 //
-// Every printed page (almanak, siang, and whatever the next draft becomes)
+// Every printed page (almanak, poster, and whatever the next draft becomes)
 // needs the same five things: the zone's info, the site clock, the week's
 // days, today's window, and the rows. Fetching and deriving them here means a
 // new page layout is a composition, never a second copy of the schedule logic.
