@@ -1,12 +1,11 @@
 # ez standard test workflow: lint, tests and build, plus the Docker image
-# built, booted and healthy. Runs on PRs. This repo publishes by pushing to
-# staging/main (docker-publish-*.yml), not through a publish.yml, so the test
-# job is also callable (workflow_call) if the publishes ever want to gate on it.
+# built, booted and healthy. Runs on PRs, and publish.yml calls it before it
+# publishes anything.
 name: test
 
 on:
   pull_request:
-    branches: [development, staging, main]
+    branches: [development, master]
   workflow_call:
   workflow_dispatch:
 
