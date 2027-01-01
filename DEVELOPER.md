@@ -45,7 +45,7 @@ The client has its own lockfile and is installed separately; `install-all` does 
 
 ## Linting
 
-[Biome](https://biomejs.dev) 2.6.10 is pinned as a dev dependency and is the only linter. `bun run lint` runs `biome ci .` — lint, formatting and import order over 209 files. `lab/` is excluded: it holds the design drafts the temas were ported from, not shipped code. Markdown is not checked.
+[Biome](https://biomejs.dev) 2.6.12 is pinned as a dev dependency and is the only linter. `bun run lint` runs `biome ci .` — lint, formatting and import order over 209 files. `lab/` is excluded: it holds the design drafts the temas were ported from, not shipped code. Markdown is not checked.
 
 ## Branches and releases
 

@@ -70,6 +70,8 @@ jobs:
       - name: 🔌 Healthcheck answers
         run: |
           docker exec app bun -e 'const r = await fetch("http://127.0.0.1:5000/api/v1/healthcheck"); const j = await r.json(); if (!j.ok) { console.error(j); process.exit(1); } console.log("healthcheck ok", r.status);'
+          # GraphQL can fail to start while the rest of the app runs.
+          docker exec app bun -e 'const r = await fetch("http://127.0.0.1:5000/graphql", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ query: "{ hello }" }) }); const t = await r.text(); if (!r.ok || !t.includes("Hello")) { console.error(r.status, t); process.exit(1); } console.log("graphql ok", r.status);'
       - name: 💾 Writes to a uid-1000 bind mount
         run: |
           set -euo pipefail
