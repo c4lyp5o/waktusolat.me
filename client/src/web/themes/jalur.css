@@ -1,0 +1,127 @@
+@import "@fontsource-variable/reem-kufi/wght.css";
+
+/* jalur.css — the site palette and page for Jalur: the TV board's green-black
+   and amber. The band itself is web/ribbon.css, shared with the board. */
+html[data-tema="jalur"],
+html[data-tema="jalur"] .sheet {
+	--sheet: #0e1211;
+	--ground: #0e1211;
+	--surface: #141a18;
+	--raised: #1a211f;
+	--line: rgb(241 239 233 / 0.12);
+	--ink: #f1efe9;
+	--muted: #a4ada7;
+	--faint: #8a938d;
+	--spent: #86918b;
+	--accent: #d9a35e;
+	--accent-fill: #d9a35e;
+	--on-accent: #0e1211;
+	--danger: #ff9c93;
+	--font-serif: "Bricolage Grotesque Variable", system-ui, sans-serif;
+	color-scheme: dark;
+}
+
+/* ---- masthead ----------------------------------------------------------- */
+html[data-tema="jalur"] .jalur-head {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	column-gap: 12px;
+}
+
+html[data-tema="jalur"] .jalur-title {
+	font-family: "Reem Kufi Variable", "Bricolage Grotesque Variable", sans-serif;
+	font-size: clamp(1.05rem, 4.7vw, 1.9rem);
+	line-height: 1.15;
+}
+
+html[data-tema="jalur"] .jalur-meta {
+	display: flex;
+	grid-column: 1 / -1;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px;
+	margin-top: 8px;
+	font-size: 14px;
+	color: var(--muted);
+}
+
+html[data-tema="jalur"] .jalur-meta time {
+	color: var(--ink);
+}
+
+/* ---- the answer --------------------------------------------------------- */
+html[data-tema="jalur"] .jalur-lead {
+	margin: 26px 0 40px;
+	text-align: center;
+}
+
+html[data-tema="jalur"] .jalur-name {
+	font-size: 14px;
+	letter-spacing: 0.26em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+
+html[data-tema="jalur"] .jalur-name b {
+	font-weight: 600;
+	color: var(--accent);
+}
+
+/* The countdown is the band's own weight: light, wide, unmistakable. */
+html[data-tema="jalur"] .jalur-count {
+	margin-top: 8px;
+	font-size: clamp(4.6rem, 25vw, 10.5rem);
+	font-variant-numeric: tabular-nums;
+	font-weight: 200;
+	letter-spacing: -0.06em;
+	line-height: 1;
+}
+
+html[data-tema="jalur"] .jalur-azan {
+	margin-top: 12px;
+	font-size: 16px;
+	font-variant-numeric: tabular-nums;
+	color: var(--muted);
+}
+
+/* ---- Imsak and Syuruk --------------------------------------------------- */
+html[data-tema="jalur"] .jalur-advisory {
+	display: flex;
+	justify-content: center;
+	gap: 28px;
+	padding-top: 14px;
+	border-top: 1px solid var(--line);
+	font-size: 14px;
+	color: var(--faint);
+}
+
+html[data-tema="jalur"] .jalur-advisory div {
+	display: flex;
+	gap: 8px;
+}
+
+html[data-tema="jalur"] .jalur-advisory dd {
+	font-variant-numeric: tabular-nums;
+	color: var(--muted);
+}
+
+/* Wide enough for the board's own line: name, countdown, azan. */
+@media (min-width: 900px) {
+	html[data-tema="jalur"] .jalur-lead {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+		align-items: center;
+		margin: 48px 0 60px;
+		text-align: left;
+	}
+
+	html[data-tema="jalur"] .jalur-count {
+		margin-top: 0;
+	}
+
+	html[data-tema="jalur"] .jalur-azan {
+		margin-top: 0;
+		text-align: right;
+	}
+}

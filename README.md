@@ -7,6 +7,8 @@
 In the name of Allah, the gracious, the merciful.
 This is waktusolat.me frontend and backend. Only serves prayer time for Malaysian districts. Currently not thinking of supporting other places.
 
+Working on it? [DEVELOPER.md](DEVELOPER.md) has the commands, the layout, the tests and the release flow. Agents get the same rules in [AGENTS.md](AGENTS.md).
+
 ## 🚀 Quick Start
 
 ### Prerequisites
@@ -44,58 +46,68 @@ Set in `.env` (Bun loads it automatically) or the container environment. See `.e
 ### Docker
 
 ```bash
-cp .env.example .env   # set ADMIN_API_KEY
-docker compose up -d --build
+cp compose.example.yml compose.yml
+cp .env.example .env
+mkdir -p waktusolat-data/storage waktusolat-data/times && sudo chown -R 1000:1000 waktusolat-data
+docker compose up -d
 ```
 
-Then open http://localhost:5000. The compose file publishes the port on `127.0.0.1` only and persists two directories:
+Set `ADMIN_API_KEY` in `.env` first. Then open http://localhost:5000. The example runs the published image and persists two folders:
 
 | Host | Container | Contents |
 | --- | --- | --- |
-| `./storage` | `/app/storage` | sqlite visitor DB (`DB_PATH=/app/storage/visitors.sqlite`) |
-| `./data/times` | `/app/data/times` | prayer times fetched from JAKIM |
+| `./waktusolat-data/storage` | `/app/storage` | sqlite visitor DB (`DB_PATH=/app/storage/visitors.sqlite`) |
+| `./waktusolat-data/times` | `/app/data/times` | prayer times fetched from JAKIM |
 
-Do **not** bind-mount `./db` or `./data` as a whole: they contain code (`db/db.js`, `data/getter.js`) and tracked Quran/hadith JSON.
+Do **not** bind-mount `/app/db` or `/app/data` as a whole: they contain code (`db/db.js`, `data/getter.js`) and tracked Quran/hadith JSON.
 
-> **Upgrading from ≤ 2.1.0 compose:** the visitor DB moved from `./db/visitors.sqlite` to `./storage/visitors.sqlite`. Move it before starting the new container: `mkdir -p storage && mv db/visitors.sqlite storage/`.
+The container runs as **`bun` (uid 1000)**, not root, so the folders must be owned by 1000:1000, or the app starts but cannot open the visitor DB.
 
-### Production behind Traefik
+### Run behind a reverse proxy
 
-Production runs the published image (`calypso666/waktusolat.me`) behind Traefik, from a compose file on the server. That service needs the same environment and volumes as `docker-compose.yml`. The router and network labels below are placeholders — keep your existing ones:
+waktusolat.me works behind any reverse proxy (Traefik, Caddy, nginx, a cloud load balancer) or none. Point the proxy at port 5000 of the container.
 
-```yaml
-  waktusolat.me:
-    image: calypso666/waktusolat.me:latest
-    restart: unless-stopped
-    environment:
-      - TZ=Asia/Kuala_Lumpur
-      - DB_PATH=/app/storage/visitors.sqlite
-      - ADMIN_API_KEY=${WAKTUSOLAT_ADMIN_API_KEY}   # from the server's .env
-    volumes:
-      - ./waktusolat/storage:/app/storage
-      - ./waktusolat/data/times:/app/data/times
-    # No `ports:` — Traefik reaches the container over the docker network.
-    labels:
-      - traefik.enable=true
-      - traefik.http.routers.waktusolat.rule=Host(`waktusolat.me`)
-      - traefik.http.services.waktusolat.loadbalancer.server.port=5000
-```
-
-Notes:
-- **Client IP.** Nothing to set for a proxy on the same Docker network or LAN: the app reads `X-Forwarded-For` from private and loopback peers (`TRUSTED_PROXIES=private`, the default) and takes the rightmost hop that is not a trusted proxy. For a proxy elsewhere, set `TRUSTED_PROXIES` to its address or subnet; `none` turns forwarding headers off. A malformed value stops the start, and the effective value is logged at startup.
-- **Close the port.** With a proxy in front, don't publish port 5000 to the network, or someone can reach the app around the proxy and choose their own IP.
-- **Secrets.** Keep `ADMIN_API_KEY` in the server's environment, not in the image. CI writes `.env` into the build context (staging workflow), and anything in that file ends up in the published image.
+- **HTTPS**: serve it over HTTPS. Nothing in the app needs a setting for it.
+- **Client IP**: nothing to set for a proxy on the same Docker network or LAN. waktusolat.me reads `X-Forwarded-For` from private and loopback peers (`TRUSTED_PROXIES=private`, the default). For a proxy elsewhere, set `TRUSTED_PROXIES` to its address or subnet; `none` turns forwarding headers off.
+- **Close the port**: with a proxy in front, don't publish port 5000 to the network. Remove `ports:` or bind it to `127.0.0.1`. Otherwise someone can reach waktusolat.me around the proxy and choose their own IP.
+- **Secrets.** Keep `ADMIN_API_KEY` in the server's environment, not in the image. `.env` is in `.dockerignore`, so nothing in it can be baked into a published image; the staging build gets what it needs as a build argument, not as a file.
 - **Prayer data.** Zone files are fetched from JAKIM at runtime, never at build time. The server checks every 6 hours and refetches any zone whose data no longer covers today. JAKIM publishes one year at a time, so for a day or two around 1 January the last known day is served until the new year is published.
+
+## 🎨 Tema (the site's look)
+
+One tema per visitor, chosen from the **Tema** button on the zone page (or `?tema=<id>`) and remembered in `localStorage`:
+
+- **Langit** (default on tablets and desktops) — the page takes the colour of the sky over the zone; the only tema with the sky and the sun arc. Follows the system light/dark setting.
+- **Takwim** — the printed almanac: cream paper, black ink, one red. Fixed colours.
+- **Jalur** (default on phones) — the whole day as one band, night through dawn and dusk to night, with the prayers marked on it: green-black, one amber, a thin wide countdown. Fixed colours.
+- **Kad** — cards on a quiet page: one deep-green hero for the next prayer, six white cards for the rest.
+- **Mihrab** — a deep green page with one gold arch holding the answer.
+- **Poster** — a kraft sheet in two inks: black rules, one red, the azan time set as the poster's headline.
+
+Takwim is the almanak page (`/times/:zone` printed: masthead, one answer with its countdown, the seven times as dotted leaders, then the week or month); Langit, Jalur, Poster, Mihrab and Kad have their own (`shared/temas.js` → `webLayout` → `client/src/web/layouts`). Picking a tema swaps the page in place, no reload.
+
+A mosque's TV tema is chosen separately, in the [mosque editor](#-mosque-endpoints), from the temas that have a board:
+
+- **Langit**, **Takwim** and **Jalur** — the same three looks, drawn for a hall (Takwim's board is its night side: dark with one red).
+- **Malam** — near-black with warm amber, the seven times as a quiet column beside the countdown.
+- **Dail** — white, one blue: the day as a ring, the seven times printed beside it.
+- **Kaca** — a photograph behind glass, cream ink and gold.
+- **Papan** — the mosque board: deep green and gold, Reem Kufi.
+- **Program** — the day's grid plus the week's programmes beside it.
+- **Sorotan** — a black room, one warm spotlight on an enormous countdown, the times along the floor.
+- **Senyap** — the quietest board: no rules, no boxes, no glow, one number.
+
+The registry, `shared/temas.js`, says which exist where: `web: false` has no site page, `tv: null` has no board.
 
 ## 📺 Paparan TV (mosque TV display)
 
 A full-screen prayer-time display for a mosque or surau TV, free to use. Two ways to run it:
 
-- **Registered mosque (recommended):** register at `/m/baru` (no account). You get a short TV link, `https://waktusolat.me/m/<id>`, and a private edit link for a phone page (`/m/<id>/edit`). There you set the iqamah minutes, pick the screen's theme, and keep the mosque's programmes (kuliah, classes) with the ustaz's photo. The TV shows the mosque's name, uses its settings, and rotates the next 7 days' programmes with the ayat and hadith. Edits reach the TV within a minute without touching it, and it keeps working offline. A programme leaves the screen 2 hours after it starts.
+- **Registered mosque (recommended):** register at `/m/baru` (no account). You get a short TV link, `https://waktusolat.me/m/<id>`, and a private edit link for a phone page (`/m/<id>/edit`). There you set the iqamah minutes, pick the tema (each card shows both the landscape TV and the tall panel), and keep the mosque's programmes (kuliah, classes) with the ustaz's photo. The TV shows the mosque's name, uses its settings, and rotates the next 7 days' programmes with the ayat and hadith. Edits reach the TV within a minute without touching it, and it keeps working offline. A programme leaves the screen 2 hours after it starts.
 - **Zone only:** open `https://waktusolat.me/tv/<zone>` (zone codes below, e.g. `wly01`), with the settings in the URL:
 
 ```
-/tv/wly01?nama=Masjid%20Al-Ikhlas&iqamah=10,10,10,5,10&jumaat=30&solat=10&tema=songket
+/tv/wly01?nama=Masjid%20Al-Ikhlas&iqamah=10,10,10,5,10&jumaat=30&solat=10&tema=takwim
 ```
 
 | Parameter | Meaning | Default |
@@ -104,11 +116,11 @@ A full-screen prayer-time display for a mosque or surau TV, free to use. Two way
 | `iqamah` | Minutes from azan to iqamah, five numbers in the order Subuh, Zohor, Asar, Maghrib, Isyak | `10,10,10,10,10` |
 | `jumaat` | Minutes from the Zohor azan to iqamah on Fridays | `30` |
 | `solat` | Minutes the "solat in progress" screen stays up after iqamah | `10` |
-| `tema` | Theme: `langit` (the screen takes the colour of the sky over the zone), `takwim` (dark, one red, like a printed almanac) or `songket` (night green and gold) | `langit` |
+| `tema` | The board: `langit` (the screen takes the colour of the sky over the zone, arc and all), `takwim`, `malam`, `jalur`, `dail`, `kaca`, `program`, `sorotan`, `senyap` or `papan` ([what each looks like](#-tema-the-sites-look)) | `langit` |
 
-What it does: a large countdown to the next azan, then to iqamah, a dim screen during solat, all seven times with the next one lit, and a day track with the sun. Verses and hadith rotate along the bottom. It runs on the server-corrected time (a wrong TV clock or timezone does not matter), keeps the screen awake where the browser allows, shifts a few pixels over time against burn-in, and reloads itself once a day at 03:00 (only when the server answers). After one online load it also boots with the network off: prayer times are cached in the browser and a small service worker (`/tv-sw.js`, scope `/tv/` only) keeps the app files. Landscape only; a phone held upright gets a link to the normal page instead.
+What it does: a large countdown to the next azan, then to iqamah, a dim screen during solat, all seven times with the next one lit, and a day track with the sun. Verses and hadith rotate along the bottom. It runs on the server-corrected time (a wrong TV clock or timezone does not matter), keeps the screen awake where the browser allows, shifts a few pixels over time against burn-in, and reloads itself once a day at 03:00 (only when the server answers). After one online load it also boots with the network off: prayer times are cached in the browser and a small service worker (`/tv-sw.js`, scope `/tv/` only) keeps the app files. Both orientations: a landscape TV gets the screen with the day track, a tall panel gets a portrait layout with the countdown, the seven times and the banner stacked.
 
-Screenshots of every state in every theme: `node scripts/tv-shots.mjs` (needs `bun dev` running and `playwright-core`; `TEMA=songket` for one theme, `MOSQUE=<id>` for a registered mosque's screen). Colour contrast of the site's skies and the TV themes: `node scripts/contrast.mjs`.
+Screenshots of every state in every theme: `node scripts/tv-shots.mjs` (needs `bun dev` running and `playwright-core`; `TEMA=takwim` or `TEMA=papan` for one tema, `MOSQUE=<id>` for a registered mosque's screen). Colour contrast of the site's skies and the TV themes: `node scripts/contrast.mjs`.
 
 # 🔗 API Endpoints
 
@@ -141,7 +153,7 @@ Unknown zone or period → `400`. A zone with no data yet (e.g. right after a fr
 
 A mosque's TV settings, saved under a random id (no accounts; see `SPEC-mosque-registry.md`).
 
-POST /mosques : register a mosque. Body `{ "name", "zone", "iqamah"?, "jumaat"?, "solat"?, "tema"? }` (iqamah: all five prayers, 0-60 min each; jumaat 0-90; solat 1-60; tema `langit` (default), `takwim` or `songket`). Returns the settings, the TV path `/m/(id)`, and an edit token **shown only once**. Limited to 5 per IP per hour and 500 per day in total\
+POST /mosques : register a mosque. Body `{ "name", "zone", "iqamah"?, "jumaat"?, "solat"?, "tema"? }` (iqamah: all five prayers, 0-60 min each; jumaat 0-90; solat 1-60; tema `langit` (default), `takwim`, `malam`, `jalur`, `dail`, `kaca`, `program`, `sorotan`, `senyap` or `papan`). Returns the settings, the TV path `/m/(id)`, and an edit token **shown only once**. Limited to 5 per IP per hour and 500 per day in total\
 GET /mosques/(id) : public settings (never the token). Sends an `ETag`; `If-None-Match` gets a `304`\
 PATCH /mosques/(id) : change any of the fields above. Needs `Authorization: Bearer (token)`\
 POST /mosques/(id)/token : replace a leaked token; the old one stops working. Needs the current token\

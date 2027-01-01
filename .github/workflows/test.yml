@@ -1,15 +1,20 @@
 # ez standard test workflow: lint, tests and build, plus the Docker image
-# built, booted and healthy. Runs on every PR to main, development and staging.
-# It does not publish or deploy anything; docker-publish-*.yml do that on push.
+# built, booted and healthy. Runs on PRs, and publish.yml calls it before it
+# publishes anything.
 name: test
 
 on:
   pull_request:
-    branches: [main, development, staging]
+    branches: [development, master]
+  workflow_call:
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
@@ -29,10 +34,9 @@ jobs:
       - name: 🧹 Lint (Biome)
         run: bun run lint
       - name: 🧪 Tests
-        run: bun test
+        run: bun run test
       - name: 🏗️ Build client
-        working-directory: client
-        run: bun run build
+        run: bun run build-client
 
   docker:
     name: Docker image (build, boot, healthy)
@@ -56,12 +60,32 @@ jobs:
           docker run -d --name app waktusolat:ci
           status=starting
           for _ in $(seq 1 60); do
-            [ "$(docker inspect -f '{{.State.Running}}' app)" = true ] || { echo "::error::container exited"; exit 1; }
+            [ "$(docker inspect -f '{{.State.Running}}' app)" = true ] || { echo "::error::container exited"; docker logs app; exit 1; }
             status=$(docker inspect -f '{{.State.Health.Status}}' app)
             [ "$status" = healthy ] && break
             sleep 2
           done
           test "$status" = healthy
+          test "$(docker exec app id -u)" = "1000"
+      - name: 🔌 Healthcheck answers
+        run: |
+          docker exec app bun -e 'const r = await fetch("http://127.0.0.1:5000/api/v1/healthcheck"); const j = await r.json(); if (!j.ok) { console.error(j); process.exit(1); } console.log("healthcheck ok", r.status);'
+          # GraphQL can fail to start while the rest of the app runs.
+          docker exec app bun -e 'const r = await fetch("http://127.0.0.1:5000/graphql", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ query: "{ hello }" }) }); const t = await r.text(); if (!r.ok || !t.includes("Hello")) { console.error(r.status, t); process.exit(1); } console.log("graphql ok", r.status);'
+      - name: 💾 Writes to a uid-1000 bind mount
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/wkt-storage && sudo chown 1000:1000 /tmp/wkt-storage
+          docker run -d --name app-vol --network none \
+            -e DB_PATH=/app/storage/visitors.sqlite \
+            -v /tmp/wkt-storage:/app/storage waktusolat:ci
+          for _ in $(seq 1 30); do
+            [ "$(docker inspect -f '{{.State.Health.Status}}' app-vol)" = healthy ] && break
+            sleep 2
+          done
+          test "$(docker inspect -f '{{.State.Health.Status}}' app-vol)" = healthy
+          test -f /tmp/wkt-storage/visitors.sqlite
+          ls -ln /tmp/wkt-storage
       - name: 🧾 Container logs
         if: always()
         run: docker logs app || true
