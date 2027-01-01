@@ -81,7 +81,6 @@ html[data-tema="kad"] .kad-actions > a:hover {
 }
 
 html[data-tema="kad"] .kad-date {
-	margin: 16px 0 0;
 	font-size: 12px;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;

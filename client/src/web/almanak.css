@@ -1,6 +1,5 @@
 /* almanak.css — the printed-almanac zone page (S5b, draft 01). Layout only:
- * every colour is a token, so Takwim paints it as paper and Malam as a
- * dark rail. Loaded for every tema but only matched by the almanak page, which the
+ * every colour is a token; Takwim paints it as paper. Loaded for every tema but only matched by the almanak page, which the
  * sky page never renders. */
 
 .almanak {

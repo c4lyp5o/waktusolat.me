@@ -10,6 +10,7 @@ import TimesTable from "../../components/TimesTable.jsx";
 import { formatDate, formatTime } from "../../lib/waktu/format.js";
 import { mytIsoDate } from "../../lib/waktu/mytime.js";
 import { ADVISORY, ORDER, prayerJawi, prayerLabel } from "../../lib/waktu/names.js";
+import ClockNow from "../ClockNow.jsx";
 import { useZoneSchedule } from "../useZoneSchedule.js";
 
 // "2j 08m 14s" — the poster's countdown keeps the seconds.
@@ -83,10 +84,13 @@ export default function ZonePoster({ zone, changeZone, temaButton }) {
 			{mast}
 
 			<section className="poster-hero">
-				<p className="poster-kicker">
-					<i aria-hidden="true" />
-					{KICK[shown.kind] ?? KICK.countdown} · {formatDate(now)}
-				</p>
+				<div className="flex items-center justify-between gap-4">
+					<p className="poster-kicker">
+						<i aria-hidden="true" />
+						{KICK[shown.kind] ?? KICK.countdown}
+					</p>
+					<ClockNow now={now} inline />
+				</div>
 				<div className="poster-name">
 					<h1>{shown.label}</h1>
 					<span className="poster-jawi" lang="ar" dir="rtl">
@@ -120,8 +124,8 @@ export default function ZonePoster({ zone, changeZone, temaButton }) {
 					</li>
 				))}
 				<li className="poster-fill">
+					<span>{formatDate(now)}</span>
 					<span>{today.hijri}</span>
-					<span>Waktu Malaysia</span>
 				</li>
 			</ol>
 
@@ -131,7 +135,7 @@ export default function ZonePoster({ zone, changeZone, temaButton }) {
 				<span>
 					<b>JAKIM</b> e-Solat
 				</span>
-				<span>Waktu Malaysia · {formatTime(now).slice(0, 5)}</span>
+				<span>Waktu Malaysia</span>
 			</footer>
 		</main>
 	);

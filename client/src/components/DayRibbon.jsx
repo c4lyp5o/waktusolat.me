@@ -1,18 +1,20 @@
 // DayRibbon.jsx — the day as one band: a gradient from midnight to midnight,
 // a marker at the visitor's clock, and the five prayers marked on it. Used by
-// the Jalur board; the geometry is lib/waktu/ribbon.js.
+// the Jalur board and the Jalur page, so the two can never disagree about where
+// a prayer sits. `variant` (tv, web) only changes the sizes; the geometry is
+// lib/waktu/ribbon.js.
 
 import { formatTime } from "../lib/waktu/format.js";
 import { clockPercent, dayPercent, ribbonMarks } from "../lib/waktu/ribbon.js";
 
-export default function DayRibbon({ times, now }) {
+export default function DayRibbon({ times, now, variant = "tv", estimate = false }) {
 	const marks = ribbonMarks(times, now);
 	const next = marks.filter((m) => !m.past).sort((a, b) => a.time - b.time)[0]?.key;
 	const pct = dayPercent(now);
 	const hours = [0, 3, 6, 9, 12, 15, 18, 21, 24];
 
 	return (
-		<section className="ribbon ribbon-tv" aria-label="Garis masa hari ini">
+		<section className={`ribbon ribbon-${variant}`} aria-label="Garis masa hari ini">
 			<div className="ribbon-track">
 				<div className="ribbon-bar" />
 				<span className="ribbon-now" style={{ left: `${pct}%` }}>
@@ -37,7 +39,10 @@ export default function DayRibbon({ times, now }) {
 						style={{ left: `${m.left}%` }}
 					>
 						<span className="ribbon-name">{m.label}</span>
-						<span className="ribbon-time">{formatTime(m.time)}</span>
+						<span className="ribbon-time">
+							{estimate ? "~" : ""}
+							{formatTime(m.time)}
+						</span>
 						<span className="ribbon-jawi" lang="ar" dir="rtl">
 							{m.jawi}
 						</span>

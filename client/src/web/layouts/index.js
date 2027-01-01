@@ -6,6 +6,7 @@
 // branches on a tema id again.
 import ZoneAlmanak from "../../components/ZoneAlmanak.jsx";
 import ZoneTimes from "../../components/ZoneTimes.jsx";
+import ZoneJalur from "./ZoneJalur.jsx";
 import ZoneKad from "./ZoneKad.jsx";
 import ZoneMihrab from "./ZoneMihrab.jsx";
 import ZonePoster from "./ZonePoster.jsx";
@@ -13,6 +14,7 @@ import ZonePoster from "./ZonePoster.jsx";
 export const WEB_PAGES = Object.freeze({
 	sky: ZoneTimes,
 	almanak: ZoneAlmanak,
+	jalur: ZoneJalur,
 	poster: ZonePoster,
 	mihrab: ZoneMihrab,
 	kad: ZoneKad,

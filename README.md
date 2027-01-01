@@ -77,18 +77,18 @@ waktusolat.me works behind any reverse proxy (Traefik, Caddy, nginx, a cloud loa
 
 One tema per visitor, chosen from the **Tema** button on the zone page (or `?tema=<id>`) and remembered in `localStorage`:
 
-- **Langit** (default) — the page takes the colour of the sky over the zone; the only tema with the sky and the sun arc. Follows the system light/dark setting.
+- **Langit** (default on tablets and desktops) — the page takes the colour of the sky over the zone; the only tema with the sky and the sun arc. Follows the system light/dark setting.
 - **Takwim** — the printed almanac: cream paper, black ink, one red. Fixed colours.
-- **Malam** — near-black with warm amber, the seven times as a quiet rail of dots. Fixed colours.
+- **Jalur** (default on phones) — the whole day as one band, night through dawn and dusk to night, with the prayers marked on it: green-black, one amber, a thin wide countdown. Fixed colours.
 - **Kad** — cards on a quiet page: one deep-green hero for the next prayer, six white cards for the rest.
 - **Mihrab** — a deep green page with one gold arch holding the answer.
 - **Poster** — a kraft sheet in two inks: black rules, one red, the azan time set as the poster's headline.
-Takwim and Malam share the almanak page (`/times/:zone` printed: masthead, one answer with its countdown, the seven times as dotted leaders, then the week or month); Langit, Poster, Mihrab and Kad have their own (`shared/temas.js` → `webLayout` → `client/src/web/layouts`). Picking a tema swaps the page in place, no reload.
+Takwim is the almanak page (`/times/:zone` printed: masthead, one answer with its countdown, the seven times as dotted leaders, then the week or month); Langit, Jalur, Poster, Mihrab and Kad have their own (`shared/temas.js` → `webLayout` → `client/src/web/layouts`). Picking a tema swaps the page in place, no reload.
 
 A mosque's TV tema is chosen separately, in the [mosque editor](#-mosque-endpoints), from the temas that have a board:
 
-- **Langit**, **Takwim** and **Malam** — the same three looks, drawn for a hall (Takwim's board is its night side: dark with one red).
-- **Jalur** — the whole day as one gradient band with the prayers marked on it, green-black and amber.
+- **Langit**, **Takwim** and **Jalur** — the same three looks, drawn for a hall (Takwim's board is its night side: dark with one red).
+- **Malam** — near-black with warm amber, the seven times as a quiet column beside the countdown.
 - **Dail** — white, one blue: the day as a ring, the seven times printed beside it.
 - **Kaca** — a photograph behind glass, cream ink and gold.
 - **Papan** — the mosque board: deep green and gold, Reem Kufi.

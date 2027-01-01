@@ -10,6 +10,7 @@ import { listRows, screenState } from "../lib/waktu/schedule.js";
 import { SITE_CONFIG, useSiteNow } from "../lib/waktu/siteClock.js";
 import { skyPhase } from "../lib/waktu/sky.js";
 import { zoneInfo } from "../lib/zones.js";
+import ClockNow from "../web/ClockNow.jsx";
 import TimesTable from "./TimesTable.jsx";
 import { fetchDays } from "./useZoneSky.js";
 
@@ -244,22 +245,19 @@ export default function ZoneTimes({ zone, changeZone, temaButton }) {
 	const found = days?.length ? dayFor(days, now) : null;
 	const header = (
 		<header className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 md:flex md:items-start md:justify-between md:gap-x-6">
-			{/* `contents` on a phone, so the area line can run under the buttons. */}
-			<div className="contents md:block md:min-w-0">
+			<div className="min-w-0 self-center">
 				{/* The state is the title; the full area list (often long) follows.
 				    On a phone: three short lines so all seven times fit above the
 				    bottom bar (state shortened to "WP …", areas on one line). */}
-				<h1 className="min-w-0 self-center text-[clamp(1.05rem,5vw,1.25rem)] leading-tight font-semibold tracking-tight md:text-3xl">
+				<h1 className="text-[clamp(1.05rem,5vw,1.25rem)] leading-tight font-semibold tracking-tight md:text-3xl">
 					<span className="md:hidden">{info.negeri.replace("Wilayah Persekutuan", "WP")}</span>
 					<span className="hidden md:inline">{info.negeri}</span>
 				</h1>
-				<p className="col-span-2 row-start-2 mt-1 truncate text-[15px] text-muted md:mt-1 md:max-w-2xl md:whitespace-normal md:text-[17px]">
-					<span className="text-faint md:hidden">{zone.toUpperCase()} · </span>
-					{areaName(info.name)}{" "}
-					<span className="hidden text-faint md:inline">· {zone.toUpperCase()}</span>
+				<p className="mt-1 hidden max-w-2xl text-[17px] text-muted md:block">
+					{areaName(info.name)} <span className="text-faint">· {zone.toUpperCase()}</span>
 				</p>
 			</div>
-			<div className="col-start-2 row-start-1 flex shrink-0 items-center gap-2">
+			<div className="flex shrink-0 items-center gap-2">
 				<p className="mr-3 hidden text-[15px] text-muted md:block md:text-right">
 					{formatDate(now)}
 					{found?.day.hijri && (
@@ -269,14 +267,24 @@ export default function ZoneTimes({ zone, changeZone, temaButton }) {
 						</>
 					)}
 				</p>
+				<ClockNow now={now} className="mr-3 hidden md:block" />
 				{temaButton}
 				{changeZone}
 			</div>
-			{/* Phone only: the date under both columns, so it stays one line. */}
-			<p className="col-span-2 mt-0.5 text-[13px] text-faint md:hidden [@media(max-height:620px)]:hidden">
-				{formatDate(now)}
-				{found?.day.hijri ? ` · ${found.day.hijri}` : ""}
-			</p>
+			{/* Phone only: area and date under the title, the clock at their right. */}
+			<div className="col-span-2 mt-1 flex items-end justify-between gap-4 md:hidden">
+				<div className="min-w-0">
+					<p className="truncate text-[15px] text-muted">
+						<span className="text-faint">{zone.toUpperCase()} · </span>
+						{areaName(info.name)}
+					</p>
+					<p className="mt-0.5 text-[13px] text-faint [@media(max-height:620px)]:hidden">
+						{formatDate(now)}
+						{found?.day.hijri ? ` · ${found.day.hijri}` : ""}
+					</p>
+				</div>
+				<ClockNow now={now} />
+			</div>
 		</header>
 	);
 

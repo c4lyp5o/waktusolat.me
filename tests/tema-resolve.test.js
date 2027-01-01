@@ -1,8 +1,14 @@
 // S2/S5b: which tema paints the site. URL > remembered > default, and only a
 // tema with a site page is ever eligible for the web.
 import { describe, expect, test } from "bun:test";
-import { readSavedTema, resolveTema, saveTema, TEMA_KEY } from "../client/src/lib/tema.js";
-import { DEFAULT_TEMA, WEB_TEMAS } from "../shared/temas.js";
+import {
+	deviceTema,
+	readSavedTema,
+	resolveTema,
+	saveTema,
+	TEMA_KEY,
+} from "../client/src/lib/tema.js";
+import { DEFAULT_TEMA, PHONE_TEMA, WEB_TEMAS } from "../shared/temas.js";
 
 // saveTema/applyTema touch <html> and fire the swap event; a tiny stub is enough.
 const events = [];
@@ -23,7 +29,7 @@ describe("resolveTema", () => {
 	test("URL wins, then the remembered choice, then the default", () => {
 		expect(resolveTema({ url: "langit", saved: null })).toBe("langit");
 		expect(resolveTema({ url: null, saved: "langit" })).toBe("langit");
-		expect(resolveTema({ url: "malam", saved: "langit" })).toBe("malam");
+		expect(resolveTema({ url: "jalur", saved: "langit" })).toBe("jalur");
 		expect(resolveTema({})).toBe(DEFAULT_TEMA);
 	});
 
@@ -35,7 +41,7 @@ describe("resolveTema", () => {
 	});
 
 	test("every tema with a site page is eligible, and only those", () => {
-		expect(WEB_TEMAS).toEqual(["langit", "takwim", "malam", "poster", "mihrab", "kad"]);
+		expect(WEB_TEMAS).toEqual(["langit", "takwim", "jalur", "poster", "mihrab", "kad"]);
 		for (const id of WEB_TEMAS) {
 			expect(resolveTema({ url: id })).toBe(id);
 			expect(resolveTema({ saved: id })).toBe(id);
@@ -44,6 +50,24 @@ describe("resolveTema", () => {
 		expect(resolveTema({ url: "songket" })).toBe(DEFAULT_TEMA);
 		expect(resolveTema({ saved: "papan" })).toBe(DEFAULT_TEMA);
 		expect(resolveTema({ fallback: "songket" })).toBe(DEFAULT_TEMA);
+	});
+});
+
+describe("deviceTema", () => {
+	const screen = (matches) => () => ({ matches });
+
+	test("a phone opens in Jalur, anything else in Langit", () => {
+		expect(deviceTema(screen(true))).toBe("jalur");
+		expect(deviceTema(screen(false))).toBe(DEFAULT_TEMA);
+		expect(deviceTema(undefined)).toBe(DEFAULT_TEMA);
+		expect(WEB_TEMAS).toContain(PHONE_TEMA);
+	});
+
+	test("a choice still wins on a phone", () => {
+		const fallback = deviceTema(screen(true));
+		expect(resolveTema({ saved: "langit", fallback })).toBe("langit");
+		expect(resolveTema({ url: "kad", saved: "langit", fallback })).toBe("kad");
+		expect(resolveTema({ saved: "papan", fallback })).toBe("jalur");
 	});
 });
 
@@ -57,8 +81,20 @@ describe("saveTema", () => {
 
 	test("painting tells the page, so it can swap without a reload", () => {
 		events.length = 0;
-		saveTema("malam", memoryStore());
-		expect(events.at(-1)).toBe("malam");
+		saveTema("jalur", memoryStore());
+		expect(events.at(-1)).toBe("jalur");
+	});
+
+	test("in dark mode, Langit gets its dark side at once and a fixed tema never", () => {
+		globalThis.matchMedia = () => ({ matches: true });
+		try {
+			saveTema("jalur", memoryStore());
+			expect(document.documentElement.dataset.theme).toBe("light");
+			saveTema("langit", memoryStore());
+			expect(document.documentElement.dataset.theme).toBe("dark");
+		} finally {
+			delete globalThis.matchMedia;
+		}
 	});
 
 	test("refuses a tema with no site page", () => {

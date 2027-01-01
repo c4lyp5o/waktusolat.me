@@ -1,15 +1,16 @@
-// ZoneAlmanak.jsx — /times/:zone in Takwim or Malam (S5b). The same data and
+// ZoneAlmanak.jsx — /times/:zone in Takwim (S5b). The same data and
 // the same schedule logic as the sky page, printed instead of painted: a
 // masthead, one answer set in a serif beside its countdown, the seven times as
 // dotted leaders, then the week or month.
 //
 // It reads the tema it was given and nothing else; every colour is a token, so
-// Takwim renders paper and Malam renders the dark rail from one component.
+// Every colour is a token, so another palette can use the same page.
 import { Link } from "react-router";
 import { temaById } from "../../../shared/temas.js";
 import { areaName, formatCountdown, formatDate, formatTime } from "../lib/waktu/format.js";
 import { mytIsoDate } from "../lib/waktu/mytime.js";
 import { ADVISORY, ORDER, prayerJawi, prayerLabel } from "../lib/waktu/names.js";
+import ClockNow from "../web/ClockNow.jsx";
 import { useZoneSchedule } from "../web/useZoneSchedule.js";
 import TimesTable from "./TimesTable.jsx";
 
@@ -54,12 +55,15 @@ export default function ZoneAlmanak({ zone, changeZone, tema = "takwim", temaBut
 			<h1 className="almanak-title mt-3 text-[clamp(1.9rem,5vw,3.1rem)] leading-[1.05]">
 				{info.negeri}
 			</h1>
-			<div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 text-[15px] leading-relaxed text-muted md:text-[16px]">
-				<p className="max-w-2xl">{areaName(info.name)}</p>
-				<p className="text-[14px]">
-					{formatDate(now)}
-					{today?.hijri && <span className="text-faint"> · {today.hijri}</span>}
-				</p>
+			<div className="mt-1.5 flex items-end justify-between gap-5">
+				<div className="min-w-0 text-[15px] leading-relaxed text-muted md:text-[16px]">
+					<p className="max-w-2xl">{areaName(info.name)}</p>
+					<p className="text-[14px]">
+						{formatDate(now)}
+						{today?.hijri && <span className="text-faint"> · {today.hijri}</span>}
+					</p>
+				</div>
+				<ClockNow now={now} />
 			</div>
 		</header>
 	);

@@ -7,6 +7,7 @@ import TimesTable from "../../components/TimesTable.jsx";
 import { formatDate, formatTime } from "../../lib/waktu/format.js";
 import { mytIsoDate } from "../../lib/waktu/mytime.js";
 import { ORDER, prayerJawi, prayerLabel } from "../../lib/waktu/names.js";
+import ClockNow from "../ClockNow.jsx";
 import { useZoneSchedule } from "../useZoneSchedule.js";
 
 // "2:08 jam" while there is an hour to go, "48 minit" inside the last hour:
@@ -52,10 +53,13 @@ export default function ZoneKad({ zone, changeZone, temaButton }) {
 					{changeZone}
 				</div>
 			</header>
-			<p className="kad-date">
-				{formatDate(now)}
-				{today?.hijri && ` · ${today.hijri}`}
-			</p>
+			<div className="mt-4 flex items-end justify-between gap-4">
+				<p className="kad-date">
+					{formatDate(now)}
+					{today?.hijri && ` · ${today.hijri}`}
+				</p>
+				<ClockNow now={now} />
+			</div>
 		</>
 	);
 

@@ -38,8 +38,7 @@ export const TEMAS = Object.freeze([
 		name: "Malam",
 		note: "Gelap, ambar, satu senarai tenang",
 		mode: "fixed",
-		web: true,
-		webLayout: "almanak",
+		web: false,
 		swatch: { ground: "#08090b", ink: "#ecebe7", accent: "#e0ab5f" },
 		tv: { layout: "malam" },
 		tvPortrait: { layout: "potret" },
@@ -49,7 +48,8 @@ export const TEMAS = Object.freeze([
 		name: "Jalur",
 		note: "Jalur hari ini: subuh ke isyak, satu pita",
 		mode: "fixed",
-		web: false,
+		web: true,
+		webLayout: "jalur",
 		swatch: { ground: "#0e1211", ink: "#f1efe9", accent: "#d9a35e" },
 		tv: { layout: "jalur" },
 		tvPortrait: { layout: "potret" },
@@ -152,6 +152,10 @@ export const WEB_TEMAS = Object.freeze(TEMAS.filter((t) => t.web).map((t) => t.i
 // Temas with a TV board: what a mosque can choose.
 export const TV_TEMAS = Object.freeze(TEMAS.filter((t) => t.tv).map((t) => t.id));
 export const DEFAULT_TEMA = TEMA_IDS[0];
+// On a phone the site opens in Jalur until the visitor picks: the whole day fits
+// one screen. Either way up, so turning the phone never changes the page.
+export const PHONE_TEMA = "jalur";
+export const PHONE_QUERY = "(max-width: 767px), (max-height: 500px) and (pointer: coarse)";
 
 export function isTema(id) {
 	return TEMA_IDS.includes(id);
@@ -163,7 +167,7 @@ export function isWebTema(id) {
 
 // Which page a web tema paints. Layouts live in client/src/web/layouts; a
 // tema names one, so a new printed page is a component plus a name here.
-export const WEB_LAYOUTS = Object.freeze(["sky", "almanak", "poster", "mihrab", "kad"]);
+export const WEB_LAYOUTS = Object.freeze(["sky", "almanak", "jalur", "poster", "mihrab", "kad"]);
 
 export function webLayoutOf(id) {
 	const t = TEMAS.find((x) => x.id === id);

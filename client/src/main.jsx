@@ -11,7 +11,7 @@ import "@fontsource-variable/noto-naskh-arabic/wght.css";
 // type rules, so they all travel with the app and `?tema=` never flashes.
 import "./web/themes/langit.css";
 import "./web/themes/takwim.css";
-import "./web/themes/malam.css";
+import "./web/themes/jalur.css";
 import "./web/themes/poster.css";
 import "./web/themes/mihrab.css";
 import "./web/themes/kad.css";

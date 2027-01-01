@@ -91,6 +91,11 @@ html[data-tema="mihrab"] .mihrab-date {
 	color: var(--muted);
 }
 
+html[data-tema="mihrab"] .mihrab-clock time {
+	font-family: var(--font-serif);
+	font-weight: 400;
+}
+
 /* ---- the arch ----------------------------------------------------------- */
 html[data-tema="mihrab"] .mihrab-arch {
 	position: relative;
