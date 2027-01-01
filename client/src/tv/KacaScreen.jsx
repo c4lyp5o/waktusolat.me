@@ -2,9 +2,9 @@
 // quiets it, the answer sits on the glass and the day is printed in a panel.
 // Header, Lead, PrayerList and Banner are shared; only the photo and the panel
 // are this layout's own.
-import photo from "../assets/kaca.webp";
 import Banner from "./Banner.jsx";
 import Header from "./Header.jsx";
+import KacaPhoto from "./KacaPhoto.jsx";
 import Lead from "./Lead.jsx";
 import PrayerList from "./PrayerList.jsx";
 
@@ -22,8 +22,7 @@ export default function KacaScreen({
 }) {
 	return (
 		<>
-			{/* Decorative: the picture carries no information the text does not. */}
-			<img className="tv-photo" src={photo} alt="" aria-hidden="true" />
+			<KacaPhoto now={now} />
 			<div className="tv-veil" aria-hidden="true" />
 			<Header
 				now={now}
